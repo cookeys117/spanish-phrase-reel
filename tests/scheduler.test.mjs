@@ -1,5 +1,6 @@
 // Run: node tests/scheduler.test.mjs
-import { computeStates, intervalFor, addDays, dayKey, pickTheme, choosePhrase, todaysVerdict } from '../app/scheduler.mjs';
+import { computeStates, intervalFor, addDays, dayKey, pickTheme, choosePhrase, todaysVerdict, phraseDay } from '../app/scheduler.mjs';
+import { readFileSync } from 'node:fs';
 
 let fail = 0;
 const eq = (got, exp, msg) => { if(JSON.stringify(got) !== JSON.stringify(exp)){ fail++; console.log(`FAIL ${msg}: expected ${JSON.stringify(exp)}, got ${JSON.stringify(got)}`); } };
@@ -43,14 +44,44 @@ const themes = new Set(); for(let i = 1; i <= 28; i++) themes.add(pickTheme(`202
 eq(themes.has('impf'), false, 'zero-weight tense never chosen');
 eq(themes.size, 2, 'both weighted tenses get chosen over a month');
 
-// phrase choice: theme slot prefers theme tense, avoids recent, requeue honoured
-const P = (id, tense, items) => ({ id, tenses: [tense], status: 'ok', tokens: items.map(i => ({ items: [i] })) });
-const phrases = [P('a', 'pret', ['w:1']), P('b', 'pres', ['w:2']), P('c', 'pret', ['w:3']), P('d', 'pres', ['w:9'])];
-const states = computeStates([], {});
-const base = { phrases, states, today: '2026-11-16', theme: 'pret', themeShare: 1, recent: [], newToday: 0, newCap: 15, random: () => 0.5 };
-eq(['a','c'].includes(choosePhrase(base).phrase.id), true, 'theme slot picks a pret phrase');
-eq(choosePhrase({ ...base, recent: ['a'] }).phrase.id, 'c', 'recent phrase avoided');
-eq(choosePhrase({ ...base, requeueItem: 'w:9' }).phrase.id, 'd', 'requeue brings the red item back');
+// phrase choice (reel): simulate a day with the real library
+{
+  const lib = JSON.parse(readFileSync(new URL('../build/library.json', import.meta.url)));
+  const today = '2026-11-29', T0 = Date.parse(today + 'T12:00:00Z');
+  let seq = 0; const rnd = () => { seq = (seq * 9301 + 49297) % 233280; return seq / 233280; };
+  // yesterday: 30 phrases seen and rated green (like Simon's history)
+  const events = [];
+  lib.phrases.slice(0, 30).forEach((p, k) => {
+    const c = 'y' + k, t = T0 - 86400e3 + k * 1000;
+    events.push({ t, m: 'reel', ph: p.id, c, r: 'shown' });
+    for(const tk of p.tokens) for(const i of tk.items || []) events.push({ t, m: 'reel', ph: p.id, c, i, r: 'g' });
+  });
+  const recent = [], shownAt = new Map(), skippedAt = new Map(); let newCount = 0, finishedRepeat = 0, skipBackTooSoon = 0, skipCame = 0;
+  for(let n = 0; n < 120; n++){
+    const states = computeStates(events, {});
+    const info = phraseDay(events, today);
+    const { phrase } = choosePhrase({ phrases: lib.phrases, states, today, recent, info, newPhraseCap: 10, random: rnd });
+    const d = info.today.get(phrase.id);
+    if(d?.done && !d?.red && !d?.skipped) finishedRepeat++;
+    if(skippedAt.has(phrase.id)){ skipCame++; if(n - skippedAt.get(phrase.id) < 15) skipBackTooSoon++; skippedAt.delete(phrase.id); }
+    if(!info.firstDay.has(phrase.id)) newCount++;
+    const c = 'c' + n, t = T0 + n * 60e3; recent.push(phrase.id);
+    events.push({ t, m: 'reel', ph: phrase.id, c, r: 'shown' });
+    if(n % 7 === 3) skippedAt.set(phrase.id, n);                  // skip about 1 card in 7
+    else for(const tk of phrase.tokens) for(const i of tk.items || []) events.push({ t, m: 'reel', ph: phrase.id, c, i, r: 'g' });
+  }
+  eq(finishedRepeat, 0, 'a phrase finished today never comes back the same day (while others remain)');
+  eq(skipBackTooSoon, 0, 'a skipped card comes back no sooner than 15 cards later');
+  eq(skipCame > 5, true, 'skipped cards do come back later the same day');
+  eq(newCount >= 10, true, 'at least the daily number of new phrases came in: ' + newCount);
+  if(process.env.SIMSTATS) console.log('sim: new', newCount, 'skip returns', skipCame, 'distinct', new Set(recent).size, 'of', recent.length);
+}
+// a red word brings back a phrase that contains it
+{
+  const P = (id, items) => ({ id, tenses: ['pres'], status: 'ok', tokens: items.map(i => ({ items: [i] })) });
+  const phrases = [P('a', ['w:1']), P('b', ['w:2']), P('d', ['w:9'])];
+  eq(choosePhrase({ phrases, states: new Map(), today: '2026-11-16', recent: [], requeueItem: 'w:9', random: () => 0.5 }).phrase.id, 'd', 'requeue brings the red item back');
+}
 
 // Undo on one card doesn't wipe the same item's green from another card that day
 {

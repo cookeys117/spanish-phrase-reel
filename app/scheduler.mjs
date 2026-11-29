@@ -116,52 +116,86 @@ export function pickTheme(day, weights, availableTenses){
 }
 
 /**
- * Choose the next phrase.
- *  ctx: { phrases, states, today, theme, themeShare (0–1), recent: [phrase ids, newest last],
- *         newToday, newCap, requeueItem (item to bring back after a red, or null), random }
+ * What happened to each phrase, from the reel's own records.
+ * Returns { firstDay: Map ph -> first day it was shown, today: Map ph -> { skipped, red, done } }
+ *   skipped: its latest card today was shown but nothing on it was tapped ("not sure — show me again later")
+ *   red:     something on it was marked red today
+ *   done:    a card of it today had taps (and it wasn't skipped since)
  */
+export function phraseDay(events, today = dayKey()){
+  const firstDay = new Map(), cards = new Map();
+  for(const e of events){
+    if(!e.ph || (e.m && e.m !== 'reel')) continue;
+    const day = dayKey(e.t);
+    if(!firstDay.has(e.ph) || day < firstDay.get(e.ph)) firstDay.set(e.ph, day);
+    if(day !== today || !e.c) continue;
+    const c = cards.get(e.c) || { ph: e.ph, t: e.t, tapped: false, red: false };
+    if(e.r === 'g' || e.r === 'r') c.tapped = true;
+    if(e.r === 'r') c.red = true;
+    cards.set(e.c, c);
+  }
+  const todayMap = new Map();
+  for(const c of [...cards.values()].sort((a, b) => a.t - b.t)){
+    const d = todayMap.get(c.ph) || { skipped: false, red: false, done: false };
+    d.skipped = !c.tapped; if(c.tapped) d.done = true; if(c.red) d.red = true;
+    todayMap.set(c.ph, d);
+  }
+  return { firstDay, today: todayMap };
+}
+
+/**
+ * Choose the next phrase.
+ *  ctx: { phrases, states, today, recent: [phrase ids shown this session, newest last], info: phraseDay(...),
+ *         newPhraseCap (new phrases per day), tenseWeights, requeueItem (item to bring back after a red, or null), random }
+ * Order: a red word's comeback -> a skipped card again (15–20 cards later) -> due words / new phrases
+ *        (new ones up to the daily number) -> other known phrases not yet seen today -> more new phrases
+ *        -> only if nothing else is left, a phrase already finished today.
+ */
+export const SKIP_GAP = 15;
 export function choosePhrase(ctx){
-  const { phrases, states, today, theme, themeShare, recent, newToday, newCap, requeueItem } = ctx;
+  const { phrases, states, today, recent, requeueItem } = ctx;
   const rnd = ctx.random || Math.random;
-  const usable = phrases.filter(p => p.status !== 'error');
+  const info = ctx.info || { firstDay: new Map(), today: new Map() };
+  const weightOf = p => p.tenses.length && ctx.tenseWeights ? Math.max(...p.tenses.map(t => ctx.tenseWeights[t] ?? 1)) : 1;
+  const usable = phrases.filter(p => p.status !== 'error' && weightOf(p) > 0);
+  const lastIdx = id => { const k = recent.lastIndexOf(id); return k < 0 ? Infinity : recent.length - 1 - k; };   // cards ago
   if(requeueItem){
     const carriers = usable.filter(p => phraseItems(p).includes(requeueItem));
     const fresh = carriers.filter(p => p.id !== recent[recent.length - 1]);
     const pool = fresh.length ? fresh : carriers;
     if(pool.length) return { phrase: pool[Math.floor(rnd() * pool.length)], slot: 'requeue' };
   }
-  let dueTotal = 0;
-  for(const s of states.values()) if(s.rated && s.due && s.due <= today) dueTotal++;
-  const newAllowed = newToday < newCap && dueTotal < 40;
-  const slot = rnd() < themeShare ? 'theme' : 'review';
-  const recentSet = new Set(recent.slice(-25));
-  let best = null, bestScore = -Infinity;
-  for(const p of usable){
-    const onTheme = p.tenses.includes(theme);
-    let score = rnd() * 1.5;
-    if(theme){
-      if(slot === 'theme') score += onTheme ? 6 : -6;
-      else score += onTheme ? -2 : 1;
-    }
-    if(ctx.tenseWeights && p.tenses.length){          // tense sliders: 0 = never, 1 = normal, 3 = lots
-      const w = Math.max(...p.tenses.map(t => ctx.tenseWeights[t] ?? 1));
-      if(w <= 0) continue;
-      score += (w - 1) * 2.5;
-    }
-    let fresh = 0;
-    for(const i of phraseItems(p)){
-      const s = states.get(i);
-      if(!s || (!s.rated && !s.firstSeen)) fresh++;
-      else if(s.rated && s.due && s.due <= today) score += 3;
-      else if(!s.rated) score += 1;                    // seen but never rated: keep it coming round
-      else score -= 0.5;                                // known, not due: fine as a carrier
-    }
-    if(fresh === 1) score += newAllowed ? 1.5 : -3;
-    if(fresh > 1) score -= newAllowed ? 2.5 * (fresh - 1) : 4 * fresh;
-    if(recentSet.has(p.id)) score -= 20 + (25 - recent.slice(-25).reverse().indexOf(p.id));
-    if(score > bestScore){ bestScore = score; best = p; }
-  }
-  return { phrase: best, slot };
+  const notRecent = usable.filter(p => lastIdx(p.id) >= SKIP_GAP);
+  const base = notRecent.length ? notRecent : usable;
+  const bonus = p => (weightOf(p) - 1) * 2.5 + rnd() * 1.5;          // tense sliders + a little variety
+
+  // 1. skipped earlier today ("not sure"): back again once it's 15–20 cards ago
+  const skipped = base.filter(p => info.today.get(p.id)?.skipped && lastIdx(p.id) >= SKIP_GAP + Math.floor(hash(p.id + today) * 6));
+  if(skipped.length) return { phrase: skipped.sort((a, b) => lastIdx(b.id) - lastIdx(a.id))[0], slot: 'skipped' };
+
+  const td = p => info.today.get(p.id);
+  const isNew = p => !info.firstDay.has(p.id);
+  const doneToday = p => td(p)?.done && !td(p)?.red;
+  let newToday = 0; for(const d of info.firstDay.values()) if(d === today) newToday++;
+  let dueTotal = 0; for(const s of states.values()) if(s.rated && s.due && s.due <= today) dueTotal++;
+  const newAllowed = newToday < (ctx.newPhraseCap ?? 10) && dueTotal < 40;
+
+  const dueScore = p => { let n = 0; for(const i of phraseItems(p)){ const s = states.get(i); if(s?.rated && s.due && s.due <= today) n += 3; else if(s && !s.rated) n += 1; } return n; };
+  const review = base.filter(p => !isNew(p) && !doneToday(p) && !td(p)?.skipped);
+  const due = review.map(p => [p, dueScore(p) + (td(p)?.red ? 2 : 0)]).filter(([, sc]) => sc > 0);
+  const fresh = base.filter(isNew);
+  const best = (arr, f) => arr.reduce((b, p) => { const sc = f(p); return sc > b[1] ? [p, sc] : b; }, [null, -Infinity])[0];
+  const newPick = () => best(fresh, p => bonus(p) - 0.4 * phraseItems(p).filter(i => !states.get(i)).length);
+
+  // 2. new phrases come in through the day (about 1 card in 4) up to the daily number; sooner if nothing is due
+  if(newAllowed && fresh.length && (!due.length || rnd() < 0.25)) return { phrase: newPick(), slot: 'new' };
+  // 3. phrases with due (or never-rated) words
+  if(due.length) return { phrase: best(due.map(d => d[0]), p => dueScore(p) + (td(p)?.red ? 2 : 0) + bonus(p)), slot: 'due' };
+  // 4. other known phrases not seen today, then 5. more new phrases (past the daily number)
+  if(review.length) return { phrase: best(review, bonus), slot: 'review' };
+  if(fresh.length) return { phrase: newPick(), slot: 'new' };
+  // 6. nothing else left: the least recently shown phrase
+  return { phrase: best(base, p => Math.min(lastIdx(p.id), 1000) + rnd()), slot: 'again' };
 }
 
 /** Items first seen today (for the daily new-item cap). */
