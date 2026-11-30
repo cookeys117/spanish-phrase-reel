@@ -134,3 +134,10 @@ textarea{ width:100%; min-height:70px; font:inherit; font-size:14px; padding:8px
 .pdone{ text-align:center; padding-top:36px; } .pdone h3{ margin:6px 0; } .pbig{ font-size:40px; }
 .pback{ justify-content:center; margin-top:8px; }
 @media (prefers-color-scheme: dark){ .pband{ background:#2c2340; color:#d3c2f5; } .pexit{ border-color:#d3c2f5; color:#d3c2f5; } }
+
+/* quiz: "Know it — retire" */
+.qbar .qret{ font-size:14px; padding:7px 14px; border-radius:18px; color:var(--green); border:1px solid var(--green); background:var(--green-bg);
+  display:inline-flex; align-items:center; gap:5px; }
+.qundo{ font-size:13px; padding:3px 10px; border-radius:14px; border:0.5px solid var(--line2); background:transparent; color:var(--text); }
+.qbar .qundo{ font-size:13px; padding:3px 10px; }
+.trow.rrow{ grid-template-columns:1fr 1fr auto; }

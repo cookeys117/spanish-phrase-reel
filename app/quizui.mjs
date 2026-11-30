@@ -119,6 +119,15 @@ function openToday(){
   $('t_fold')?.addEventListener('click', () => { const r = $('t_right'); r.hidden = !r.hidden; $('t_fold').innerHTML = `${ic(r.hidden ? 'chevron-down' : 'chevron-up')} Right every time (${right.length})`; });
   $('t_prac')?.addEventListener('click', () => { A.closeSheet(); startPractice(missed); });
 }
+function openRetired(){
+  const byKey = new Map(pool.map(it => [it.key, it]));
+  const list = [...retiredSet()].map(k => byKey.get(k)).filter(Boolean);
+  A.openSheet(`<div class="head"><h3>Retired words</h3><button class="ib" data-close aria-label="Close">${ic('x')}</button></div>
+    <p class="info">Words you marked “Know it” — the quiz never asks them (either way round). The reel isn't affected.</p>
+    ${list.length ? list.map(it => `<div class="trow rrow"><div class="tq">${esc(it.es)}</div><div class="ta">${esc(it.en)}</div><button class="qundo" data-back="${esc(it.key)}">Bring back</button></div>`).join('')
+      : '<p class="muted">None yet.</p>'}`);
+  $('sh').querySelectorAll('[data-back]').forEach(b => b.onclick = () => { unretire(b.dataset.back); b.closest('.trow').remove(); A.toast('Brought back'); });
+}
 function startPractice(missed){
   clearTimeout(timer); stopAudio();
   const queue0 = missed.map(w => ({ key: w.it.key, dir: w.dir }));
@@ -134,14 +143,34 @@ function exitPractice(){
   if(!q) next(); else render();
 }
 function againPractice(){ const keys = [...prac.queue0]; prac.queue = keys.map(k => ({ ...k })); prac.done = new Set(); prac.again = new Set(); qhist.length = 0; qpos = -1; next(); }
-function filtered(){ return filterPool(pool, qs); }
+function filtered(){ const r = retiredSet(); return filterPool(pool, qs).filter(it => !r.has(it.key)); }
 function quizEvents(){ return A.getEvents().filter(e => e.m === 'quiz'); }
+// "Know it — retire": a word you know thoroughly is never asked again (both directions; each verb form on its own).
+// Recorded as quiz events (r:'k' retire, r:'u' bring back) so it syncs; the reel is not affected.
+function retiredSet(){
+  const st = new Map();
+  for(const e of quizEvents()) if(e.r === 'k' || e.r === 'u') st.set(e.i, e.r);
+  return new Set([...st].filter(([, r]) => r === 'k').map(([k]) => k));
+}
+let undoRetire = null, undoTimer = null;     // { key, label } shown in the bottom bar for a few seconds
+function retire(){
+  if(!q) return;
+  const key = q.item.key, label = q.item.es;
+  clearTimeout(timer); stopAudio();
+  A.logEvent({ m: 'quiz', i: key, r: 'k' });
+  if(prac) prac.done.add(pairKey(key, q.dir));
+  undoRetire = { key, label }; clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { undoRetire = null; if(quizIsOpen()) render(); }, 6000);
+  qpos = qhist.length - 1;
+  next();
+}
+function unretire(key){ A.logEvent({ m: 'quiz', i: key, r: 'u' }); }
 function next(){
   clearTimeout(timer);
   if(prac){                                         // practice round: today's misses, nothing scored
     q = null;
     while(!q && prac.queue.length){
-      const k = prac.queue.shift(), it = pool.find(p => p.key === k.key);
+      const k = prac.queue.shift(), it = retiredSet().has(k.key) ? null : pool.find(p => p.key === k.key);
       const made = it && makeQuestion(it, k.dir, pool);
       if(made) q = { ...made, item: it, dir: k.dir, kind: 'practice', chosen: null };
       else prac.done.add(k.key + '>' + k.dir);
@@ -153,7 +182,7 @@ function next(){
     render(); return;
   }
   const fp = filtered();
-  states = computeStates(quizEvents(), {}, qs.ladder);
+  states = computeStates(quizEvents().filter(e => e.r !== 'k' && e.r !== 'u'), {}, qs.ladder);
   const today = dayKey();
   let newToday = 0; for(const s of states.values()) if(s.firstSeen === today) newToday++;
   const doneToday = new Set(quizEvents().filter(e => dayKey(e.t) === today).map(e => e.i));
@@ -269,7 +298,9 @@ function render(){
   h += `</div>`;
   const behind = qhist.length - 1 - qpos;
   h += `<div class="qbar"><button id="qprev" aria-label="Previous question" ${qpos > 0 ? '' : 'disabled'}>${ic('player-track-prev')}</button>
-    <span class="qpos">${behind > 0 ? `Looking back · ${behind} ${behind === 1 ? 'question' : 'questions'} ago` : ''}</span>
+    <span class="qpos">${undoRetire ? `Retired “${esc(undoRetire.label)}” · <button class="qundo" id="qundo">Undo</button>`
+      : behind > 0 ? `Looking back · ${behind} ${behind === 1 ? 'question' : 'questions'} ago`
+      : q ? `<button class="qret" id="qret" title="I know this thoroughly — never ask it again (K)">${ic('check')} Know it — retire</button>` : ''}</span>
     <button id="qfwd" aria-label="Next question">${ic('player-track-next')}</button></div>`;
   $('quiz').innerHTML = h;
   wire();
@@ -277,6 +308,8 @@ function render(){
 function wire(){
   $('qback').onclick = closeQuiz;
   $('qtoday')?.addEventListener('click', openToday);
+  $('qret')?.addEventListener('click', retire);
+  $('qundo')?.addEventListener('click', () => { unretire(undoRetire.key); undoRetire = null; clearTimeout(undoTimer); render(); A.toast('Brought back'); });
   $('pexit')?.addEventListener('click', exitPractice);
   $('pback')?.addEventListener('click', exitPractice);
   $('pagain')?.addEventListener('click', againPractice);
@@ -316,6 +349,7 @@ function onKey(e){
   if(e.key === 'Escape') return prac ? exitPractice() : closeQuiz();
   if(e.key === 'ArrowLeft') return back();
   if(e.key === 'ArrowRight') return forward();
+  if(e.key === 'k' || e.key === 'K') return retire();
   if(/^Digit[1-5]$/.test(e.code)) answer(+e.code.slice(5) - 1);
   else if(e.code === 'Digit0' || (e.code === 'Space' && q && q.chosen === null)){ e.preventDefault(); answer(-1); }
   else if((e.key === 'Enter' || e.code === 'Space') && q && q.chosen !== null){ e.preventDefault(); forward(); }
@@ -341,6 +375,7 @@ function openSettings(){
     ${range('ql_factor', 'Growth per right answer', qs.ladder.factor, 1.1, 2.5, 0.1, v => `×${(+v).toFixed(1)}`)}
     ${range('ql_max', 'Longest interval', qs.ladder.maxInterval, 7, 180, 1, v => `${v} d`)}
     ${range('ql_drop', 'Steps dropped on a miss', qs.ladder.redDrop, 1, 5, 1, v => v)}
+    <button class="mb muted" id="q_retired">${ic('check')}Retired words (${retiredSet().size})</button>
     <button class="mb muted" id="q_reset">${ic('refresh')}Reset today's score (${score.ok} / ${score.tot})</button>
     <p class="faint">The quiz keeps its own ladder, separate from the reel. Each word is tracked both ways (Spanish → English and English → Spanish); English → Spanish joins in “mixed” once you know a word the easy way round.</p>`);
   const bind = (id, fn, fmt) => { const el = $(id); el.oninput = el.onchange = () => { fn(el.type === 'checkbox' ? el.checked : +el.value); if(fmt) $(id + 'o').textContent = fmt(el.value); persist(); }; };
@@ -355,6 +390,7 @@ function openSettings(){
   bind('ql_factor', v => { qs.ladder.factor = v; gaps(); }, v => `×${(+v).toFixed(1)}`);
   bind('ql_max', v => { qs.ladder.maxInterval = v; gaps(); }, v => `${v} d`);
   bind('ql_drop', v => qs.ladder.redDrop = v, v => v);
+  $('q_retired').onclick = openRetired;
   $('q_reset').onclick = () => { A.save('spr.qreset', Date.now()); rollScore(); A.closeSheet(); render(); A.toast('Score reset'); };
   const sh = $('sh'), close = () => render();
   sh.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
