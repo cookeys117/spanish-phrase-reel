@@ -4499,29 +4499,304 @@
    "text": "I spent a lot of money"
   }
  },
- "p0376": {},
- "p0377": {},
- "p0378": {},
- "p0379": {},
- "p0380": {},
- "p0381": {},
- "p0382": {},
- "p0383": {},
- "p0384": {},
- "p0385": {},
- "p0386": {},
- "p0387": {},
- "p0388": {},
- "p0389": {},
- "p0390": {},
- "p0391": {},
- "p0392": {},
- "p0393": {},
- "p0394": {},
- "p0395": {},
- "p0396": {},
- "p0397": {},
- "p0398": {},
- "p0399": {},
- "p0400": {}
+ "p0376": {
+  "es": {
+   "file": "p0376_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Me gustaría devolver esta camisa"
+  },
+  "en": {
+   "file": "p0376_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'd like to return this shirt"
+  }
+ },
+ "p0377": {
+  "es": {
+   "file": "p0377_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Necesito sacar plata"
+  },
+  "en": {
+   "file": "p0377_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I need to take out money"
+  }
+ },
+ "p0378": {
+  "es": {
+   "file": "p0378_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Me cobraron una comisión por la transferencia"
+  },
+  "en": {
+   "file": "p0378_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "They charged me a fee for the transfer"
+  }
+ },
+ "p0379": {
+  "es": {
+   "file": "p0379_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Ahorraré más el próximo año"
+  },
+  "en": {
+   "file": "p0379_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I'll save more next year"
+  }
+ },
+ "p0380": {
+  "es": {
+   "file": "p0380_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Es importante que firme el contrato"
+  },
+  "en": {
+   "file": "p0380_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "It's important that you sign the contract"
+  }
+ },
+ "p0381": {
+  "es": {
+   "file": "p0381_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "El conductor no encontró la dirección"
+  },
+  "en": {
+   "file": "p0381_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "The driver couldn't find the address"
+  }
+ },
+ "p0382": {
+  "es": {
+   "file": "p0382_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Mañana manejo yo"
+  },
+  "en": {
+   "file": "p0382_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'll drive tomorrow"
+  }
+ },
+ "p0383": {
+  "es": {
+   "file": "p0383_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Dónde puedo parquear?"
+  },
+  "en": {
+   "file": "p0383_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Where can I park?"
+  }
+ },
+ "p0384": {
+  "es": {
+   "file": "p0384_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "El bus llegó muy tarde"
+  },
+  "en": {
+   "file": "p0384_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "The bus arrived very late"
+  }
+ },
+ "p0385": {
+  "es": {
+   "file": "p0385_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Antes tomaba el metro todos los días"
+  },
+  "en": {
+   "file": "p0385_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Before, I used to take the metro every day"
+  }
+ },
+ "p0386": {
+  "es": {
+   "file": "p0386_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Los vecinos hacen mucho ruido"
+  },
+  "en": {
+   "file": "p0386_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "The neighbours make a lot of noise"
+  }
+ },
+ "p0387": {
+  "es": {
+   "file": "p0387_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Me quejé con el administrador"
+  },
+  "en": {
+   "file": "p0387_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I complained to the building manager"
+  }
+ },
+ "p0388": {
+  "es": {
+   "file": "p0388_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Puedes cuidar las plantas cuando no esté?"
+  },
+  "en": {
+   "file": "p0388_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Can you look after the plants when I'm not here?"
+  }
+ },
+ "p0389": {
+  "es": {
+   "file": "p0389_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "El calentador se dañó otra vez"
+  },
+  "en": {
+   "file": "p0389_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "The water heater broke down again"
+  }
+ },
+ "p0390": {
+  "es": {
+   "file": "p0390_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Quiero que pinten el balcón"
+  },
+  "en": {
+   "file": "p0390_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I want them to paint the balcony"
+  }
+ },
+ "p0391": {
+  "es": {
+   "file": "p0391_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "El ascensor se dañaba mucho"
+  },
+  "en": {
+   "file": "p0391_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "The lift used to break down a lot"
+  }
+ },
+ "p0392": {
+  "es": {
+   "file": "p0392_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "El perro de arriba no me deja dormir"
+  },
+  "en": {
+   "file": "p0392_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "The dog upstairs won't let me sleep"
+  }
+ },
+ "p0393": {
+  "es": {
+   "file": "p0393_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Cuándo terminarán la obra?"
+  },
+  "en": {
+   "file": "p0393_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "When will they finish the work?"
+  }
+ },
+ "p0394": {
+  "es": {
+   "file": "p0394_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "El maestro dijo que vendría el lunes"
+  },
+  "en": {
+   "file": "p0394_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "The builder said he'd come on Monday"
+  }
+ },
+ "p0395": {
+  "es": {
+   "file": "p0395_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Necesitamos que limpien todo antes del viernes"
+  },
+  "en": {
+   "file": "p0395_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "We need them to clean everything before Friday"
+  }
+ },
+ "p0396": {
+  "es": {
+   "file": "p0396_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Yo cambiaría el color de la cocina"
+  },
+  "en": {
+   "file": "p0396_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'd change the colour of the kitchen"
+  }
+ },
+ "p0397": {
+  "es": {
+   "file": "p0397_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Encontraron una fuga en el baño"
+  },
+  "en": {
+   "file": "p0397_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "They found a leak in the bathroom"
+  }
+ },
+ "p0398": {
+  "es": {
+   "file": "p0398_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Es necesario que midan las ventanas"
+  },
+  "en": {
+   "file": "p0398_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "They need to measure the windows"
+  }
+ },
+ "p0399": {
+  "es": {
+   "file": "p0399_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Antes de que empiecen, pediré una cotización"
+  },
+  "en": {
+   "file": "p0399_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Before they start, I'll ask for a quote"
+  }
+ },
+ "p0400": {
+  "es": {
+   "file": "p0400_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Antes la casa parecía más grande"
+  },
+  "en": {
+   "file": "p0400_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "The house used to look bigger"
+  }
+ }
 }
