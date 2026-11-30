@@ -4199,31 +4199,306 @@
    "text": "It's better if we go by taxi"
   }
  },
- "p0351": {},
- "p0352": {},
- "p0353": {},
- "p0354": {},
- "p0355": {},
- "p0356": {},
- "p0357": {},
- "p0358": {},
- "p0359": {},
- "p0360": {},
- "p0361": {},
- "p0362": {},
- "p0363": {},
- "p0364": {},
- "p0365": {},
- "p0366": {},
- "p0367": {},
- "p0368": {},
- "p0369": {},
- "p0370": {},
- "p0371": {},
- "p0372": {},
- "p0373": {},
- "p0374": {},
- "p0375": {},
+ "p0351": {
+  "es": {
+   "file": "p0351_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Cenamos con unos amigos"
+  },
+  "en": {
+   "file": "p0351_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "We had dinner with some friends"
+  }
+ },
+ "p0352": {
+  "es": {
+   "file": "p0352_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Quieres ver una película esta noche?"
+  },
+  "en": {
+   "file": "p0352_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Do you want to watch a film tonight?"
+  }
+ },
+ "p0353": {
+  "es": {
+   "file": "p0353_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Dudo que venga"
+  },
+  "en": {
+   "file": "p0353_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I doubt he'll come"
+  }
+ },
+ "p0354": {
+  "es": {
+   "file": "p0354_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Jugábamos en el parque cuando éramos niños"
+  },
+  "en": {
+   "file": "p0354_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "We used to play in the park when we were children"
+  }
+ },
+ "p0355": {
+  "es": {
+   "file": "p0355_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Me avisas cuando estés listo?"
+  },
+  "en": {
+   "file": "p0355_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Will you let me know when you're ready?"
+  }
+ },
+ "p0356": {
+  "es": {
+   "file": "p0356_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Me duele la cabeza desde esta mañana"
+  },
+  "en": {
+   "file": "p0356_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "My head has hurt since this morning"
+  }
+ },
+ "p0357": {
+  "es": {
+   "file": "p0357_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "El médico dice que debo descansar"
+  },
+  "en": {
+   "file": "p0357_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "The doctor says I should rest"
+  }
+ },
+ "p0358": {
+  "es": {
+   "file": "p0358_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Espero que te sientas mejor"
+  },
+  "en": {
+   "file": "p0358_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I hope you feel better"
+  }
+ },
+ "p0359": {
+  "es": {
+   "file": "p0359_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Tomé la pastilla después del almuerzo"
+  },
+  "en": {
+   "file": "p0359_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I took the pill after lunch"
+  }
+ },
+ "p0360": {
+  "es": {
+   "file": "p0360_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "No pude dormir por la tos"
+  },
+  "en": {
+   "file": "p0360_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I couldn't sleep because of the cough"
+  }
+ },
+ "p0361": {
+  "es": {
+   "file": "p0361_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Deberías ir al médico"
+  },
+  "en": {
+   "file": "p0361_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "You should go to the doctor"
+  }
+ },
+ "p0362": {
+  "es": {
+   "file": "p0362_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Tomaré la medicina cada ocho horas"
+  },
+  "en": {
+   "file": "p0362_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'll take the medicine every eight hours"
+  }
+ },
+ "p0363": {
+  "es": {
+   "file": "p0363_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Podríamos ver la carta?"
+  },
+  "en": {
+   "file": "p0363_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Could we see the menu?"
+  }
+ },
+ "p0364": {
+  "es": {
+   "file": "p0364_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Yo quiero la sopa del día"
+  },
+  "en": {
+   "file": "p0364_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'd like the soup of the day"
+  }
+ },
+ "p0365": {
+  "es": {
+   "file": "p0365_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Queremos pedir ya"
+  },
+  "en": {
+   "file": "p0365_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "We want to order now"
+  }
+ },
+ "p0366": {
+  "es": {
+   "file": "p0366_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "La comida se demoró mucho"
+  },
+  "en": {
+   "file": "p0366_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "The food took a long time"
+  }
+ },
+ "p0367": {
+  "es": {
+   "file": "p0367_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿La propina está incluida?"
+  },
+  "en": {
+   "file": "p0367_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Is the tip included?"
+  }
+ },
+ "p0368": {
+  "es": {
+   "file": "p0368_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Quieres que compartamos un postre?"
+  },
+  "en": {
+   "file": "p0368_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Do you want us to share a dessert?"
+  }
+ },
+ "p0369": {
+  "es": {
+   "file": "p0369_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Antes comía mucha carne"
+  },
+  "en": {
+   "file": "p0369_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I used to eat a lot of meat"
+  }
+ },
+ "p0370": {
+  "es": {
+   "file": "p0370_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Nos podría traer más agua?"
+  },
+  "en": {
+   "file": "p0370_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Could you bring us more water?"
+  }
+ },
+ "p0371": {
+  "es": {
+   "file": "p0371_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Me voy a probar estos pantalones"
+  },
+  "en": {
+   "file": "p0371_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I'm going to try on these trousers"
+  }
+ },
+ "p0372": {
+  "es": {
+   "file": "p0372_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Lo tiene en otro color?"
+  },
+  "en": {
+   "file": "p0372_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Do you have it in another colour?"
+  }
+ },
+ "p0373": {
+  "es": {
+   "file": "p0373_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Escogí el azul"
+  },
+  "en": {
+   "file": "p0373_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I chose the blue one"
+  }
+ },
+ "p0374": {
+  "es": {
+   "file": "p0374_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "En el mercado venden fruta fresca"
+  },
+  "en": {
+   "file": "p0374_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "They sell fresh fruit at the market"
+  }
+ },
+ "p0375": {
+  "es": {
+   "file": "p0375_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Gasté mucha plata"
+  },
+  "en": {
+   "file": "p0375_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I spent a lot of money"
+  }
+ },
  "p0376": {},
  "p0377": {},
  "p0378": {},
