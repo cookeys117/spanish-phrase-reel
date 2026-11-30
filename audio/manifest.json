@@ -3598,5 +3598,380 @@
    "voice": "en-GB-RyanNeural",
    "text": "They broke a tile when they moved the fridge"
   }
- }
+ },
+ "p0301": {
+  "es": {
+   "file": "p0301_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Me levanto a las seis todos los días"
+  },
+  "en": {
+   "file": "p0301_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I get up at six every day"
+  }
+ },
+ "p0302": {
+  "es": {
+   "file": "p0302_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Normalmente desayuno en casa"
+  },
+  "en": {
+   "file": "p0302_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I usually have breakfast at home"
+  }
+ },
+ "p0303": {
+  "es": {
+   "file": "p0303_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Ayer me desperté muy tarde"
+  },
+  "en": {
+   "file": "p0303_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Yesterday I woke up very late"
+  }
+ },
+ "p0304": {
+  "es": {
+   "file": "p0304_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Cenábamos a las ocho"
+  },
+  "en": {
+   "file": "p0304_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "We used to have dinner at eight"
+  }
+ },
+ "p0305": {
+  "es": {
+   "file": "p0305_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Me acostaré temprano esta noche"
+  },
+  "en": {
+   "file": "p0305_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I'll go to bed early tonight"
+  }
+ },
+ "p0306": {
+  "es": {
+   "file": "p0306_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Necesito lavar la ropa"
+  },
+  "en": {
+   "file": "p0306_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I need to wash the clothes"
+  }
+ },
+ "p0307": {
+  "es": {
+   "file": "p0307_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Quieres que prepare café?"
+  },
+  "en": {
+   "file": "p0307_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Do you want me to make coffee?"
+  }
+ },
+ "p0308": {
+  "es": {
+   "file": "p0308_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Siempre se me olvidan las llaves"
+  },
+  "en": {
+   "file": "p0308_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I always forget my keys"
+  }
+ },
+ "p0309": {
+  "es": {
+   "file": "p0309_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Estudio español todos los días"
+  },
+  "en": {
+   "file": "p0309_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I study Spanish every day"
+  }
+ },
+ "p0310": {
+  "es": {
+   "file": "p0310_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Podría repetir, por favor?"
+  },
+  "en": {
+   "file": "p0310_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Could you repeat that, please?"
+  }
+ },
+ "p0311": {
+  "es": {
+   "file": "p0311_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Podría hablar más despacio?"
+  },
+  "en": {
+   "file": "p0311_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Could you speak more slowly?"
+  }
+ },
+ "p0312": {
+  "es": {
+   "file": "p0312_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "No entendí lo que dijiste"
+  },
+  "en": {
+   "file": "p0312_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I didn't understand what you said"
+  }
+ },
+ "p0313": {
+  "es": {
+   "file": "p0313_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Cómo se escribe su nombre?"
+  },
+  "en": {
+   "file": "p0313_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "How do you spell your name?"
+  }
+ },
+ "p0314": {
+  "es": {
+   "file": "p0314_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Quiero que me corrijas cuando hablo mal"
+  },
+  "en": {
+   "file": "p0314_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I want you to correct me when I speak badly"
+  }
+ },
+ "p0315": {
+  "es": {
+   "file": "p0315_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Mi español mejora poco a poco"
+  },
+  "en": {
+   "file": "p0315_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "My Spanish is improving little by little"
+  }
+ },
+ "p0316": {
+  "es": {
+   "file": "p0316_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Antes no entendía nada"
+  },
+  "en": {
+   "file": "p0316_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Before, I didn't understand anything"
+  }
+ },
+ "p0317": {
+  "es": {
+   "file": "p0317_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Cancelaron la reunión"
+  },
+  "en": {
+   "file": "p0317_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "They cancelled the meeting"
+  }
+ },
+ "p0318": {
+  "es": {
+   "file": "p0318_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Te mando el informe mañana"
+  },
+  "en": {
+   "file": "p0318_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'll send you the report tomorrow"
+  }
+ },
+ "p0319": {
+  "es": {
+   "file": "p0319_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Mi jefe quiere que trabajemos el sábado"
+  },
+  "en": {
+   "file": "p0319_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "My boss wants us to work on Saturday"
+  }
+ },
+ "p0320": {
+  "es": {
+   "file": "p0320_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Preferiría trabajar desde casa"
+  },
+  "en": {
+   "file": "p0320_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'd prefer to work from home"
+  }
+ },
+ "p0321": {
+  "es": {
+   "file": "p0321_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Tenemos que responder al cliente hoy"
+  },
+  "en": {
+   "file": "p0321_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "We have to answer the client today"
+  }
+ },
+ "p0322": {
+  "es": {
+   "file": "p0322_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "No recibí tu correo"
+  },
+  "en": {
+   "file": "p0322_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I didn't receive your email"
+  }
+ },
+ "p0323": {
+  "es": {
+   "file": "p0323_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Me lo podría explicar otra vez?"
+  },
+  "en": {
+   "file": "p0323_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Could you explain it to me again?"
+  }
+ },
+ "p0324": {
+  "es": {
+   "file": "p0324_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Estaré en la oficina hasta las cinco"
+  },
+  "en": {
+   "file": "p0324_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'll be in the office until five"
+  }
+ },
+ "p0325": {
+  "es": {
+   "file": "p0325_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Cuándo regresas de Bogotá?"
+  },
+  "en": {
+   "file": "p0325_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "When are you coming back from Bogotá?"
+  }
+ },
+ "p0326": {},
+ "p0327": {},
+ "p0328": {},
+ "p0329": {},
+ "p0330": {},
+ "p0331": {},
+ "p0332": {},
+ "p0333": {},
+ "p0334": {},
+ "p0335": {},
+ "p0336": {},
+ "p0337": {},
+ "p0338": {},
+ "p0339": {},
+ "p0340": {},
+ "p0341": {},
+ "p0342": {},
+ "p0343": {},
+ "p0344": {},
+ "p0345": {},
+ "p0346": {},
+ "p0347": {},
+ "p0348": {},
+ "p0349": {},
+ "p0350": {},
+ "p0351": {},
+ "p0352": {},
+ "p0353": {},
+ "p0354": {},
+ "p0355": {},
+ "p0356": {},
+ "p0357": {},
+ "p0358": {},
+ "p0359": {},
+ "p0360": {},
+ "p0361": {},
+ "p0362": {},
+ "p0363": {},
+ "p0364": {},
+ "p0365": {},
+ "p0366": {},
+ "p0367": {},
+ "p0368": {},
+ "p0369": {},
+ "p0370": {},
+ "p0371": {},
+ "p0372": {},
+ "p0373": {},
+ "p0374": {},
+ "p0375": {},
+ "p0376": {},
+ "p0377": {},
+ "p0378": {},
+ "p0379": {},
+ "p0380": {},
+ "p0381": {},
+ "p0382": {},
+ "p0383": {},
+ "p0384": {},
+ "p0385": {},
+ "p0386": {},
+ "p0387": {},
+ "p0388": {},
+ "p0389": {},
+ "p0390": {},
+ "p0391": {},
+ "p0392": {},
+ "p0393": {},
+ "p0394": {},
+ "p0395": {},
+ "p0396": {},
+ "p0397": {},
+ "p0398": {},
+ "p0399": {},
+ "p0400": {}
 }
