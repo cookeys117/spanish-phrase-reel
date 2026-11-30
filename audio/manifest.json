@@ -3899,31 +3899,306 @@
    "text": "When are you coming back from Bogotá?"
   }
  },
- "p0326": {},
- "p0327": {},
- "p0328": {},
- "p0329": {},
- "p0330": {},
- "p0331": {},
- "p0332": {},
- "p0333": {},
- "p0334": {},
- "p0335": {},
- "p0336": {},
- "p0337": {},
- "p0338": {},
- "p0339": {},
- "p0340": {},
- "p0341": {},
- "p0342": {},
- "p0343": {},
- "p0344": {},
- "p0345": {},
- "p0346": {},
- "p0347": {},
- "p0348": {},
- "p0349": {},
- "p0350": {},
+ "p0326": {
+  "es": {
+   "file": "p0326_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Nos gustaría alquilar un carro"
+  },
+  "en": {
+   "file": "p0326_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "We'd like to rent a car"
+  }
+ },
+ "p0327": {
+  "es": {
+   "file": "p0327_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Espero que el vuelo no se demore"
+  },
+  "en": {
+   "file": "p0327_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I hope the flight isn't delayed"
+  }
+ },
+ "p0328": {
+  "es": {
+   "file": "p0328_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Tendremos que salir muy temprano"
+  },
+  "en": {
+   "file": "p0328_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "We'll have to leave very early"
+  }
+ },
+ "p0329": {
+  "es": {
+   "file": "p0329_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Dónde puedo comprar los tiquetes?"
+  },
+  "en": {
+   "file": "p0329_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "Where can I buy the tickets?"
+  }
+ },
+ "p0330": {
+  "es": {
+   "file": "p0330_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¡Que tengas buen viaje!"
+  },
+  "en": {
+   "file": "p0330_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Have a good trip!"
+  }
+ },
+ "p0331": {
+  "es": {
+   "file": "p0331_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "El hotel fue más barato de lo que pensábamos"
+  },
+  "en": {
+   "file": "p0331_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "The hotel was cheaper than we thought"
+  }
+ },
+ "p0332": {
+  "es": {
+   "file": "p0332_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Viajábamos mucho antes de los niños"
+  },
+  "en": {
+   "file": "p0332_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "We used to travel a lot before the children"
+  }
+ },
+ "p0333": {
+  "es": {
+   "file": "p0333_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Ya hice la maleta"
+  },
+  "en": {
+   "file": "p0333_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I've already packed the suitcase"
+  }
+ },
+ "p0334": {
+  "es": {
+   "file": "p0334_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Va a llover esta tarde"
+  },
+  "en": {
+   "file": "p0334_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "It's going to rain this afternoon"
+  }
+ },
+ "p0335": {
+  "es": {
+   "file": "p0335_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Anoche hizo mucho frío"
+  },
+  "en": {
+   "file": "p0335_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "It was very cold last night"
+  }
+ },
+ "p0336": {
+  "es": {
+   "file": "p0336_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Si llueve, nos quedaremos en casa"
+  },
+  "en": {
+   "file": "p0336_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "If it rains, we'll stay at home"
+  }
+ },
+ "p0337": {
+  "es": {
+   "file": "p0337_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Ojalá haga sol el sábado"
+  },
+  "en": {
+   "file": "p0337_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I hope it's sunny on Saturday"
+  }
+ },
+ "p0338": {
+  "es": {
+   "file": "p0338_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Mi mamá me llama todos los domingos"
+  },
+  "en": {
+   "file": "p0338_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "My mum calls me every Sunday"
+  }
+ },
+ "p0339": {
+  "es": {
+   "file": "p0339_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Mi esposo y yo nos conocimos en Londres"
+  },
+  "en": {
+   "file": "p0339_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "My husband and I met in London"
+  }
+ },
+ "p0340": {
+  "es": {
+   "file": "p0340_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Mis papás vendrán para Navidad"
+  },
+  "en": {
+   "file": "p0340_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "My parents will come for Christmas"
+  }
+ },
+ "p0341": {
+  "es": {
+   "file": "p0341_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Mi hermano vivía en España"
+  },
+  "en": {
+   "file": "p0341_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "My brother used to live in Spain"
+  }
+ },
+ "p0342": {
+  "es": {
+   "file": "p0342_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Quiero que mi familia visite Medellín"
+  },
+  "en": {
+   "file": "p0342_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I want my family to visit Medellín"
+  }
+ },
+ "p0343": {
+  "es": {
+   "file": "p0343_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Mi abuela murió hace dos años"
+  },
+  "en": {
+   "file": "p0343_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "My grandmother died two years ago"
+  }
+ },
+ "p0344": {
+  "es": {
+   "file": "p0344_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Llamamos a tu hermana?"
+  },
+  "en": {
+   "file": "p0344_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Shall we call your sister?"
+  }
+ },
+ "p0345": {
+  "es": {
+   "file": "p0345_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¿Qué vas a hacer este fin de semana?"
+  },
+  "en": {
+   "file": "p0345_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "What are you going to do this weekend?"
+  }
+ },
+ "p0346": {
+  "es": {
+   "file": "p0346_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Me encantaría ir, pero no puedo"
+  },
+  "en": {
+   "file": "p0346_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "I'd love to go, but I can't"
+  }
+ },
+ "p0347": {
+  "es": {
+   "file": "p0347_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "¡Qué bueno que viniste!"
+  },
+  "en": {
+   "file": "p0347_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I'm so glad you came!"
+  }
+ },
+ "p0348": {
+  "es": {
+   "file": "p0348_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "¿Nos vemos en el centro comercial?"
+  },
+  "en": {
+   "file": "p0348_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "Shall we meet at the shopping centre?"
+  }
+ },
+ "p0349": {
+  "es": {
+   "file": "p0349_es.mp3",
+   "voice": "es-CO-SalomeNeural",
+   "text": "Te llamo cuando termine"
+  },
+  "en": {
+   "file": "p0349_en.mp3",
+   "voice": "en-GB-SoniaNeural",
+   "text": "I'll call you when I finish"
+  }
+ },
+ "p0350": {
+  "es": {
+   "file": "p0350_es.mp3",
+   "voice": "es-CO-GonzaloNeural",
+   "text": "Es mejor que vayamos en taxi"
+  },
+  "en": {
+   "file": "p0350_en.mp3",
+   "voice": "en-GB-RyanNeural",
+   "text": "It's better if we go by taxi"
+  }
+ },
  "p0351": {},
  "p0352": {},
  "p0353": {},
