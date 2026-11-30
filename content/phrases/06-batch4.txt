@@ -1,0 +1,229 @@
+# Batch 4 · more que… (subjunctive) and tú · new topics: daily routine, learning Spanish · more work / travel / family / weather
+
+# topic: routine
+p0301 | I get up at six every day
+  Me levanto:v:levantar.pres.yo a las seis:w:seis#six todos:a:todo#all.m.p los días:w:día#day.p
+p0302 | I usually have breakfast at home
+  Normalmente:w:normalmente#usually desayuno:v:desayunar.pres.yo en casa:w:casa#house
+p0303 | Yesterday I woke up very late
+  Ayer:w:ayer#yesterday me desperté:v:despertar.pret.yo muy tarde:w:tarde#late
+p0304 | We used to have dinner at eight
+  Cenábamos:v:cenar.impf.nosotros a las ocho:w:ocho#eight
+p0305 | I'll go to bed early tonight
+  Me acostaré:v:acostar.fut.yo temprano:w:temprano#early esta noche:w:noche#night
+p0306 | I need to wash the clothes
+  Necesito:v:necesitar.pres.yo lavar:i:lavar la ropa:w:ropa#clothes
+p0307 | Do you want me to make coffee?
+  ¿Quieres:v:querer.pres.tu que prepare:v:preparar.subj.yo café?:w:café#coffee +c:quiero-que@0-1
+p0308 | I always forget my keys
+  Siempre:w:siempre#always se me olvidan:v:olvidar.pres.ellos las llaves:w:llave#key.p
+
+# topic: learning Spanish
+p0309 | I study Spanish every day
+  Estudio:v:estudiar.pres.yo español:w:español#Spanish todos:a:todo#all.m.p los días:w:día#day.p
+p0310 | Could you repeat that, please?
+  ¿Podría:v:poder.cond.usted repetir,:i:repetir por_favor?:w:por_favor#please
+p0311 | Could you speak more slowly?
+  ¿Podría:v:poder.cond.usted hablar:i:hablar más despacio?:w:despacio#slowly
+p0312 | I didn't understand what you said
+  No entendí:v:entender.pret.yo lo que dijiste:v:decir.pret.tu
+p0313 | How do you spell your name?
+  ¿Cómo se escribe:v:escribir.pres.usted su nombre?:w:nombre#name
+p0314 | I want you to correct me when I speak badly
+  Quiero:v:querer.pres.yo que me corrijas:v:corregir.subj.tu cuando hablo:v:hablar.pres.yo mal:w:mal#badly +c:quiero-que@0-1
+p0315 | My Spanish is improving little by little
+  Mi español:w:español#Spanish mejora:v:mejorar.pres.usted poco_a_poco:w:poco_a_poco#little-by-little
+p0316 | Before, I didn't understand anything
+  Antes:w:antes#before no entendía:v:entender.impf.yo nada:w:nada#nothing
+
+# topic: work
+p0317 | They cancelled the meeting
+  Cancelaron:v:cancelar.pret.ellos la reunión:w:reunión#meeting
+p0318 | I'll send you the report tomorrow
+  Te mando:v:mandar.pres.yo el informe:w:informe#report mañana:w:mañana#tomorrow
+p0319 | My boss wants us to work on Saturday
+  Mi jefe:w:jefe#boss quiere:v:querer.pres.usted que trabajemos:v:trabajar.subj.nosotros el sábado:w:sábado#saturday +c:quiero-que@2-3
+p0320 | I'd prefer to work from home
+  Preferiría:v:preferir.cond.yo trabajar:i:trabajar desde casa:w:casa#house
+p0321 | We have to answer the client today
+  Tenemos:v:tener.pres.nosotros que responder:i:responder al cliente:w:cliente#client hoy:w:hoy#today +c:tener-que@0-1
+p0322 | I didn't receive your email
+  No recibí:v:recibir.pret.yo tu correo:w:correo#email
+p0323 | Could you explain it to me again?
+  ¿Me lo podría:v:poder.cond.usted explicar:i:explicar otra_vez?:w:otra_vez#again
+p0324 | I'll be in the office until five
+  Estaré:v:estar.fut.yo en la oficina:w:oficina#office hasta las cinco:w:cinco#five
+
+# topic: travel
+p0325 | When are you coming back from Bogotá?
+  ¿Cuándo regresas:v:regresar.pres.tu de Bogotá?:w:Bogotá#Bogota
+p0326 | We'd like to rent a car
+  Nos gustaría:v:gustar.cond.usted alquilar:i:alquilar un carro:w:carro#car +c:me-gusta@0-1
+p0327 | I hope the flight isn't delayed
+  Espero:v:esperar.pres.yo que el vuelo:w:vuelo#flight no se demore:v:demorar.subj.usted +c:espero-que@0-1
+p0328 | We'll have to leave very early
+  Tendremos:v:tener.fut.nosotros que salir:i:salir muy temprano:w:temprano#early +c:tener-que@0-1
+p0329 | Where can I buy the tickets?
+  ¿Dónde puedo:v:poder.pres.yo comprar:i:comprar los tiquetes?:w:tiquete#ticket.p
+p0330 | Have a good trip!
+  ¡Que tengas:v:tener.subj.tu buen:a:bueno#good.m.s.short viaje!:w:viaje#trip
+p0331 | The hotel was cheaper than we thought
+  El hotel:w:hotel#hotel fue:v:ser.pret.usted más barato:a:barato#cheap.m.s de lo que pensábamos:v:pensar.impf.nosotros
+p0332 | We used to travel a lot before the children
+  Viajábamos:v:viajar.impf.nosotros mucho:w:mucho#a-lot antes:w:antes#before de los niños:w:niño#child.p
+p0333 | I've already packed the suitcase
+  Ya:w:ya#already hice:v:hacer.pret.yo la maleta:w:maleta#suitcase
+
+# topic: weather
+p0334 | It's going to rain this afternoon
+  Va:v:ir.pres.usted a llover:i:llover esta tarde:w:tarde#afternoon +c:ir-a@0-1
+p0335 | It was very cold last night
+  Anoche:w:anoche#last-night hizo:v:hacer.pret.usted mucho:a:mucho#much.m.s frío:w:frío#cold-weather +c:hace-clima@1-3
+p0336 | If it rains, we'll stay at home
+  Si llueve,:v:llover.pres.usted nos quedaremos:v:quedar.fut.nosotros en casa:w:casa#house
+p0337 | I hope it's sunny on Saturday
+  Ojalá:w:ojalá#hopefully haga:v:hacer.subj.usted sol:w:sol#sun el sábado:w:sábado#saturday +c:ojala@0-1
+
+# topic: family
+p0338 | My mum calls me every Sunday
+  Mi mamá:w:mamá#mum me llama:v:llamar.pres.usted todos:a:todo#all.m.p los domingos:w:domingo#sunday.p
+p0339 | My husband and I met in London
+  Mi esposo:w:esposo#husband y yo nos conocimos:v:conocer.pret.nosotros en Londres:w:Londres#London
+p0340 | My parents will come for Christmas
+  Mis papás:w:papá#dad.p vendrán:v:venir.fut.ellos para Navidad:w:Navidad#Christmas
+p0341 | My brother used to live in Spain
+  Mi hermano:w:hermano#brother vivía:v:vivir.impf.usted en España:w:España#Spain
+p0342 | I want my family to visit Medellín
+  Quiero:v:querer.pres.yo que mi familia:w:familia#family visite:v:visitar.subj.usted Medellín:w:Medellín#Medellin +c:quiero-que@0-1
+p0343 | My grandmother died two years ago
+  Mi abuela:w:abuela#grandmother murió:v:morir.pret.usted hace:v:hacer.pres.usted dos:w:dos#two años:w:año#year.p +c:hace-tiempo@3-5
+p0344 | Shall we call your sister?
+  ¿Llamamos:v:llamar.pres.nosotros a tu hermana?:w:hermana#sister
+
+# topic: social
+p0345 | What are you going to do this weekend?
+  ¿Qué vas:v:ir.pres.tu a hacer:i:hacer este fin_de_semana?:w:fin_de_semana#weekend +c:ir-a@1-2
+p0346 | I'd love to go, but I can't
+  Me encantaría:v:encantar.cond.usted ir,:i:ir pero no puedo:v:poder.pres.yo +c:me-encanta@0-1
+p0347 | I'm so glad you came!
+  ¡Qué bueno:a:bueno#good.m.s que viniste!:v:venir.pret.tu
+p0348 | Shall we meet at the shopping centre?
+  ¿Nos vemos:v:ver.pres.nosotros en el centro_comercial?:w:centro_comercial#shopping-centre
+p0349 | I'll call you when I finish
+  Te llamo:v:llamar.pres.yo cuando termine:v:terminar.subj.yo +c:cuando-futuro@2-3
+p0350 | It's better if we go by taxi
+  Es:v:ser.pres.usted mejor:w:mejor#better que vayamos:v:ir.subj.nosotros en taxi:w:taxi#taxi +c:es-importante-que@0-2
+p0351 | We had dinner with some friends
+  Cenamos:v:cenar.pret.nosotros con unos amigos:w:amigo#friend.p
+p0352 | Do you want to watch a film tonight?
+  ¿Quieres:v:querer.pres.tu ver:i:ver una película:w:película#film esta noche?:w:noche#night
+p0353 | I doubt he'll come
+  Dudo:v:dudar.pres.yo que venga:v:venir.subj.usted +c:dudo-que@0-1
+p0354 | We used to play in the park when we were children
+  Jugábamos:v:jugar.impf.nosotros en el parque:w:parque#park cuando éramos:v:ser.impf.nosotros niños:w:niño#child.p
+p0355 | Will you let me know when you're ready?
+  ¿Me avisas:v:avisar.pres.tu cuando estés:v:estar.subj.tu listo?:a:listo#ready.m.s +c:cuando-futuro@2-3
+
+# topic: health
+p0356 | My head has hurt since this morning
+  Me duele:v:doler.pres.usted la cabeza:w:cabeza#head desde esta mañana:w:mañana#morning +c:me-duele@0-1
+p0357 | The doctor says I should rest
+  El médico:w:médico#doctor dice:v:decir.pres.usted que debo:v:deber.pres.yo descansar:i:descansar
+p0358 | I hope you feel better
+  Espero:v:esperar.pres.yo que te sientas:v:sentir.subj.tu mejor:w:mejor#better +c:espero-que@0-1
+p0359 | I took the pill after lunch
+  Tomé:v:tomar.pret.yo la pastilla:w:pastilla#pill después:w:después#after del almuerzo:w:almuerzo#lunch
+p0360 | I couldn't sleep because of the cough
+  No pude:v:poder.pret.yo dormir:i:dormir por la tos:w:tos#cough
+p0361 | You should go to the doctor
+  Deberías:v:deber.cond.tu ir:i:ir al médico:w:médico#doctor
+p0362 | I'll take the medicine every eight hours
+  Tomaré:v:tomar.fut.yo la medicina:w:medicina#medicine cada:w:cada#each ocho:w:ocho#eight horas:w:hora#hour.p
+
+# topic: restaurants
+p0363 | Could we see the menu?
+  ¿Podríamos:v:poder.cond.nosotros ver:i:ver la carta?:w:carta#menu
+p0364 | I'd like the soup of the day
+  Yo quiero:v:querer.pres.yo la sopa:w:sopa#soup del día:w:día#day
+p0365 | We want to order now
+  Queremos:v:querer.pres.nosotros pedir:i:pedir ya:w:ya#already
+p0366 | The food took a long time
+  La comida:w:comida#food se demoró:v:demorar.pret.usted mucho:w:mucho#a-lot
+p0367 | Is the tip included?
+  ¿La propina:w:propina#tip está:v:estar.pres.usted incluida?:a:incluido#included.f.s
+p0368 | Do you want us to share a dessert?
+  ¿Quieres:v:querer.pres.tu que compartamos:v:compartir.subj.nosotros un postre?:w:postre#dessert +c:quiero-que@0-1
+p0369 | I used to eat a lot of meat
+  Antes:w:antes#before comía:v:comer.impf.yo mucha:a:mucho#much.f.s carne:w:carne#meat
+p0370 | Could you bring us more water?
+  ¿Nos podría:v:poder.cond.usted traer:i:traer más agua?:w:agua#water
+
+# topic: shopping
+p0371 | I'm going to try on these trousers
+  Me voy:v:ir.pres.yo a probar:i:probar estos pantalones:w:pantalón#trousers.p +c:ir-a@1-2
+p0372 | Do you have it in another colour?
+  ¿Lo tiene:v:tener.pres.usted en otro:a:otro#other.m.s color?:w:color#colour
+p0373 | I chose the blue one
+  Escogí:v:escoger.pret.yo el azul:a:azul#blue.m.s
+p0374 | They sell fresh fruit at the market
+  En el mercado:w:mercado#market venden:v:vender.pres.ellos fruta:w:fruta#fruit fresca:a:fresco#fresh.f.s
+p0375 | I spent a lot of money
+  Gasté:v:gastar.pret.yo mucha:a:mucho#much.f.s plata:w:plata#money
+p0376 | I'd like to return this shirt
+  Me gustaría:v:gustar.cond.usted devolver:i:devolver esta camisa:w:camisa#shirt +c:me-gusta@0-1
+
+# topic: banking
+p0377 | I need to take out money
+  Necesito:v:necesitar.pres.yo sacar:i:sacar plata:w:plata#money
+p0378 | They charged me a fee for the transfer
+  Me cobraron:v:cobrar.pret.ellos una comisión:w:comisión#fee por la transferencia:w:transferencia#transfer
+p0379 | I'll save more next year
+  Ahorraré:v:ahorrar.fut.yo más el próximo:a:próximo#next.m.s año:w:año#year
+p0380 | It's important that you sign the contract
+  Es:v:ser.pres.usted importante:a:importante#important.m.s que firme:v:firmar.subj.usted el contrato:w:contrato#contract +c:es-importante-que@0-2
+
+# topic: transport
+p0381 | The driver couldn't find the address
+  El conductor:w:conductor#driver no encontró:v:encontrar.pret.usted la dirección:w:dirección#address
+p0382 | I'll drive tomorrow
+  Mañana:w:mañana#tomorrow manejo:v:manejar.pres.yo yo
+p0383 | Where can I park?
+  ¿Dónde puedo:v:poder.pres.yo parquear?:i:parquear
+p0384 | The bus arrived very late
+  El bus:w:bus#bus llegó:v:llegar.pret.usted muy tarde:w:tarde#late
+p0385 | Before, I used to take the metro every day
+  Antes:w:antes#before tomaba:v:tomar.impf.yo el metro:w:metro#metro todos:a:todo#all.m.p los días:w:día#day.p
+
+# topic: apartment
+p0386 | The neighbours make a lot of noise
+  Los vecinos:w:vecino#neighbour.p hacen:v:hacer.pres.ellos mucho:a:mucho#much.m.s ruido:w:ruido#noise
+p0387 | I complained to the building manager
+  Me quejé:v:quejar.pret.yo con el administrador:w:administrador#building-manager
+p0388 | Can you look after the plants when I'm not here?
+  ¿Puedes:v:poder.pres.tu cuidar:i:cuidar las plantas:w:planta#plant.p cuando no esté?:v:estar.subj.yo +c:cuando-futuro@4-6
+p0389 | The water heater broke down again
+  El calentador:w:calentador#water-heater se dañó:v:dañar.pret.usted otra_vez:w:otra_vez#again
+p0390 | I want them to paint the balcony
+  Quiero:v:querer.pres.yo que pinten:v:pintar.subj.ellos el balcón:w:balcón#balcony +c:quiero-que@0-1
+p0391 | The lift used to break down a lot
+  El ascensor:w:ascensor#lift se dañaba:v:dañar.impf.usted mucho:w:mucho#a-lot
+p0392 | The dog upstairs won't let me sleep
+  El perro:w:perro#dog de arriba:w:arriba#upstairs no me deja:v:dejar.pres.usted dormir:i:dormir
+
+# topic: renovations
+p0393 | When will they finish the work?
+  ¿Cuándo terminarán:v:terminar.fut.ellos la obra?:w:obra#building-work
+p0394 | The builder said he'd come on Monday
+  El maestro:w:maestro#builder dijo:v:decir.pret.usted que vendría:v:venir.cond.usted el lunes:w:lunes#monday
+p0395 | We need them to clean everything before Friday
+  Necesitamos:v:necesitar.pres.nosotros que limpien:v:limpiar.subj.ellos todo:w:todo#everything antes:w:antes#before del viernes:w:viernes#friday +c:quiero-que@0-1
+p0396 | I'd change the colour of the kitchen
+  Yo cambiaría:v:cambiar.cond.yo el color:w:color#colour de la cocina:w:cocina#kitchen
+p0397 | They found a leak in the bathroom
+  Encontraron:v:encontrar.pret.ellos una fuga:w:fuga#leak en el baño:w:baño#bathroom
+p0398 | They need to measure the windows
+  Es:v:ser.pres.usted necesario:a:necesario#necessary.m.s que midan:v:medir.subj.ellos las ventanas:w:ventana#window.p +c:es-importante-que@0-2
+p0399 | Before they start, I'll ask for a quote
+  Antes:w:antes#before de que empiecen,:v:empezar.subj.ellos pediré:v:pedir.fut.yo una cotización:w:cotización#quote +c:antes-de-que@0-3
+p0400 | The house used to look bigger
+  Antes:w:antes#before la casa:w:casa#house parecía:v:parecer.impf.usted más grande:a:grande#big.f.s

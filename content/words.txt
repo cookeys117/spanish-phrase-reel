@@ -327,3 +327,19 @@ así_que#so | conj | so (as a result)
 nevera#fridge | noun | fridge | f
 aire#air-conditioning | noun | air conditioning | m | short for aire acondicionado
 familia#family | noun | family | f
+
+# --- batch 4 ---
+normalmente#usually | adv | usually / normally
+ropa#clothes | noun | clothes | f | singular in Spanish: la ropa
+café#coffee | noun | coffee | m
+despacio#slowly | adv | slowly
+poco_a_poco#little-by-little | expr | little by little
+nada#nothing | pron | nothing / anything (after no) | | no … nada = not … anything
+cliente#client | noun | client / customer | m
+oficina#office | noun | office | f
+tiquete#ticket | noun | ticket | m | Colombian (Spain: billete)
+sol#sun | noun | sun | m | hace sol = it's sunny
+España#Spain | name | Spain
+Medellín#Medellin | name | Medellín
+carne#meat | noun | meat | f
+ya#already | adv | already / now

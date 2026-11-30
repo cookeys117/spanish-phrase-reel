@@ -1,8 +1,8 @@
-Phrases: 300 (300 OK, 0 with errors)
+Phrases: 400 (400 OK, 0 with errors)
 Errors: 0   Warnings: 0
-Verbs used: 114   Words: 308   Constructions: 16
-By tense: {"pres":114,"impf":60,"pret":61,"fut":33,"cond":31,"subj":25}
-By topic: {"apartment":31,"renovations":29,"health":32,"restaurants":35,"shopping":34,"banking":30,"social":50,"transport":18,"work":13,"travel":12,"weather":6,"family":10}
-By register: {"usted/3rd":154,"none":130,"tu":16}
+Verbs used: 137   Words: 322   Constructions: 16
+By tense: {"pres":163,"impf":70,"pret":84,"fut":42,"cond":43,"subj":44}
+By topic: {"apartment":38,"renovations":37,"health":39,"restaurants":43,"shopping":40,"banking":34,"social":61,"transport":23,"work":21,"travel":21,"weather":10,"family":17,"routine":8,"learning":8}
+By register: {"usted/3rd":190,"none":181,"tu":29}
 
 
