@@ -152,19 +152,18 @@ function retiredSet(){
   for(const e of quizEvents()) if(e.r === 'k' || e.r === 'u') st.set(e.i, e.r);
   return new Set([...st].filter(([, r]) => r === 'k').map(([k]) => k));
 }
-let undoRetire = null, undoTimer = null;     // { key, label } shown in the bottom bar for a few seconds
+// The bar button always reflects the word on screen: "Know it — retire", or "Bring back" if it's retired.
+// Retiring the latest question moves on; retiring while looking back stays put. Bringing back never moves.
 function retire(){
   if(!q) return;
-  const key = q.item.key, label = q.item.es;
+  const key = q.item.key;
   clearTimeout(timer); stopAudio();
   A.logEvent({ m: 'quiz', i: key, r: 'k' });
   if(prac) prac.done.add(pairKey(key, q.dir));
-  undoRetire = { key, label }; clearTimeout(undoTimer);
-  undoTimer = setTimeout(() => { undoRetire = null; if(quizIsOpen()) render(); }, 6000);
-  qpos = qhist.length - 1;
-  next();
+  if(qpos === qhist.length - 1) next(); else render();
 }
 function unretire(key){ A.logEvent({ m: 'quiz', i: key, r: 'u' }); }
+function toggleRetire(){ if(!q) return; if(retiredSet().has(q.item.key)){ unretire(q.item.key); render(); } else retire(); }
 function next(){
   clearTimeout(timer);
   if(prac){                                         // practice round: today's misses, nothing scored
@@ -297,10 +296,12 @@ function render(){
   }
   h += `</div>`;
   const behind = qhist.length - 1 - qpos;
+  const isRet = q && retiredSet().has(q.item.key);
+  if(behind > 0) h += `<div class="qback">Looking back · ${behind} ${behind === 1 ? 'question' : 'questions'} ago</div>`;
   h += `<div class="qbar"><button id="qprev" aria-label="Previous question" ${qpos > 0 ? '' : 'disabled'}>${ic('player-track-prev')}</button>
-    <span class="qpos">${undoRetire ? `Retired “${esc(undoRetire.label)}” · <button class="qundo" id="qundo">Undo</button>`
-      : behind > 0 ? `Looking back · ${behind} ${behind === 1 ? 'question' : 'questions'} ago`
-      : q ? `<button class="qret" id="qret" title="I know this thoroughly — never ask it again (K)">${ic('check')} Know it — retire</button>` : ''}</span>
+    <span class="qpos">${!q ? '' : isRet
+      ? `<button class="qret back" id="qret" title="Put this word back into the quiz (K)">${ic('refresh')} Bring back</button>`
+      : `<button class="qret" id="qret" title="I know this thoroughly — never ask it again (K)">${ic('check')} Know it — retire</button>`}</span>
     <button id="qfwd" aria-label="Next question">${ic('player-track-next')}</button></div>`;
   $('quiz').innerHTML = h;
   wire();
@@ -308,8 +309,7 @@ function render(){
 function wire(){
   $('qback').onclick = closeQuiz;
   $('qtoday')?.addEventListener('click', openToday);
-  $('qret')?.addEventListener('click', retire);
-  $('qundo')?.addEventListener('click', () => { unretire(undoRetire.key); undoRetire = null; clearTimeout(undoTimer); render(); A.toast('Brought back'); });
+  $('qret')?.addEventListener('click', toggleRetire);
   $('pexit')?.addEventListener('click', exitPractice);
   $('pback')?.addEventListener('click', exitPractice);
   $('pagain')?.addEventListener('click', againPractice);
@@ -349,7 +349,7 @@ function onKey(e){
   if(e.key === 'Escape') return prac ? exitPractice() : closeQuiz();
   if(e.key === 'ArrowLeft') return back();
   if(e.key === 'ArrowRight') return forward();
-  if(e.key === 'k' || e.key === 'K') return retire();
+  if(e.key === 'k' || e.key === 'K') return toggleRetire();
   if(/^Digit[1-5]$/.test(e.code)) answer(+e.code.slice(5) - 1);
   else if(e.code === 'Digit0' || (e.code === 'Space' && q && q.chosen === null)){ e.preventDefault(); answer(-1); }
   else if((e.key === 'Enter' || e.code === 'Space') && q && q.chosen !== null){ e.preventDefault(); forward(); }

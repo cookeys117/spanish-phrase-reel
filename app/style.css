@@ -141,3 +141,7 @@ textarea{ width:100%; min-height:70px; font:inherit; font-size:14px; padding:8px
 .qundo{ font-size:13px; padding:3px 10px; border-radius:14px; border:0.5px solid var(--line2); background:transparent; color:var(--text); }
 .qbar .qundo{ font-size:13px; padding:3px 10px; }
 .trow.rrow{ grid-template-columns:1fr 1fr auto; }
+
+.qbar .qret.back{ color:var(--muted); border-color:var(--line2); background:transparent; }
+.qback{ text-align:center; font-size:12px; color:var(--muted); padding:4px 0 0; border-top:0.5px solid var(--line); }
+.qback + .qbar{ border-top:none; }
