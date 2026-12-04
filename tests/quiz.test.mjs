@@ -50,5 +50,18 @@ const k = pairKey('w:x', 'es'), t = Date.now();
 const s = computeStates([{ t, i: k, r: 'g' }, { t: t + 1000, i: k, r: 'g' }], {}).get(k);
 ok(s.rung === 1, 'two right answers the same day = one rung');
 
+// a word shown again: right answer never in the same position, mostly different wrong options
+{
+  for(const it of [pool.find(p => p.type === 'form'), pool.find(p => p.type === 'noun')]){
+    let last = null, samePos = 0, overlap = 0, n = 0;
+    for(let k = 0; k < 200; k++){
+      const q = makeQuestion(it, 'es', pool, Math.random, last);
+      if(last){ n++; if(q.answer === last.pos) samePos++; overlap += q.options.filter((o, i) => i !== q.answer && last.wrong.includes(o)).length; }
+      last = { pos: q.answer, wrong: q.options.filter((_, i) => i !== q.answer) };
+    }
+    ok(samePos === 0, `${it.type}: right answer never in the same place twice running`);
+    if(process.env.SIMSTATS) console.log(it.type, 'avg repeated wrong options', (overlap / n).toFixed(2), 'of 4');
+  }
+}
 console.log(fail ? `${fail} failures` : `All quiz tests passed (${pool.length} items)`);
 process.exit(fail ? 1 : 0);

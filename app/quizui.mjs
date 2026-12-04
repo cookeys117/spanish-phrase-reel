@@ -164,18 +164,22 @@ function retire(){
 }
 function unretire(key){ A.logEvent({ m: 'quiz', i: key, r: 'u' }); }
 function toggleRetire(){ if(!q) return; if(retiredSet().has(q.item.key)){ unretire(q.item.key); render(); } else retire(); }
+// Last way each word + direction was shown (this session): answer position and wrong options.
+const lastShown = new Map();
+function remember(q){ if(q) lastShown.set(pairKey(q.item.key, q.dir), { pos: q.answer, wrong: q.options.filter((_, i) => i !== q.answer) }); }
+const lastOf = (key, dir) => lastShown.get(pairKey(key, dir)) || null;
 function next(){
   clearTimeout(timer);
   if(prac){                                         // practice round: today's misses, nothing scored
     q = null;
     while(!q && prac.queue.length){
       const k = prac.queue.shift(), it = retiredSet().has(k.key) ? null : pool.find(p => p.key === k.key);
-      const made = it && makeQuestion(it, k.dir, pool);
+      const made = it && makeQuestion(it, k.dir, pool, Math.random, lastOf(k.key, k.dir));
       if(made) q = { ...made, item: it, dir: k.dir, kind: 'practice', chosen: null };
       else prac.done.add(k.key + '>' + k.dir);
     }
     if(q){
-      qhist.push(q); qpos = qhist.length - 1;
+      remember(q); qhist.push(q); qpos = qhist.length - 1;
       if(q.promptLang === 'es' && qs.autoSpeak){ const pr = q.prompt; setTimeout(() => speak(pr), 150); }
     }
     render(); return;
@@ -190,13 +194,13 @@ function next(){
     for(let tries = 0; tries < 8 && !q; tries++){
       const pick = nextQuestion({ pool: fp, states, dir: qs.dir, today, n, retries, recent, newToday, newCap: qs.newCap, doneToday });
       if(!pick?.item) break;
-      const made = makeQuestion(pick.item, pick.dir, pool);
+      const made = makeQuestion(pick.item, pick.dir, pool, Math.random, lastOf(pick.item.key, pick.dir));
       if(made) q = { ...made, item: pick.item, dir: pick.dir, kind: pick.kind, chosen: null };
     }
   }
   n++;
   if(q){
-    qhist.push(q); if(qhist.length > 100) qhist.shift();
+    remember(q); qhist.push(q); if(qhist.length > 100) qhist.shift();
     qpos = qhist.length - 1;
     recent.push(pairKey(q.item.key, q.dir));
     if(q.promptLang === 'es' && qs.autoSpeak){ const pr = q.prompt; setTimeout(() => speak(pr), 150); }

@@ -68,7 +68,9 @@ const shuffle = (a, rnd) => { a = a.slice(); for(let i = a.length - 1; i > 0; i-
  * Five options (one right). dir 'es' = Spanish prompt, English options; 'en' = the reverse.
  * Returns { prompt, options: [{text, lang, key?}], answer: index } or null if not enough options.
  */
-export function makeQuestion(item, dir, pool, rnd = Math.random){
+export function makeQuestion(item, dir, pool, rnd = Math.random, last = null){
+  // last = { pos, wrong: [texts] } from the previous time this word was shown: the right answer goes in a
+  // different position, and different wrong options are preferred, so position / familiarity can't give it away.
   const ask = dir === 'es' ? 'es' : 'en', give = dir === 'es' ? 'en' : 'es';
   let wrong = [];
   if(item.type === 'form'){
@@ -81,12 +83,14 @@ export function makeQuestion(item, dir, pool, rnd = Math.random){
       const score = (t === item.tense ? 2 : 0) + (p === item.person ? 2 : 0) + rnd();
       cells.push({ es, en, score });
     }
+    if(last?.wrong) for(const c of cells) if(last.wrong.includes(c[give])) c.score -= 1.5;
     cells.sort((a, b) => b.score - a.score);
     const seen = new Set([item[give]]);
     for(const c of cells){ if(seen.has(c[give])) continue; seen.add(c[give]); wrong.push(c); if(wrong.length === 4) break; }
   } else {
     const same = pool.filter(o => o.type === item.type && o.key !== item.key && o.lemma !== item.lemma);
-    const ranked = shuffle(same, rnd).sort((a, b) => sharedTopic(b, item) - sharedTopic(a, item));
+    const used = o => last?.wrong?.includes(o[give]) ? 1 : 0;
+    const ranked = shuffle(same, rnd).sort((a, b) => used(a) - used(b) || sharedTopic(b, item) - sharedTopic(a, item));
     const seen = new Set([item[give], item[ask]]);
     for(const o of ranked){
       if(seen.has(o[give]) || seen.has(o[ask])) continue;
@@ -96,6 +100,11 @@ export function makeQuestion(item, dir, pool, rnd = Math.random){
   }
   if(wrong.length < 4) return null;
   const options = shuffle([{ text: item[give], right: true }, ...wrong.map(o => ({ text: o[give] }))], rnd);
+  let at = options.findIndex(o => o.right);
+  if(last && at === last.pos){                         // never the same position as last time
+    let j = Math.floor(rnd() * (options.length - 1)); if(j >= at) j++;
+    [options[at], options[j]] = [options[j], options[at]];
+  }
   return { prompt: item[ask], promptLang: ask, optionLang: give, options: options.map(o => o.text), answer: options.findIndex(o => o.right) };
 }
 const sharedTopic = (a, b) => [...a.topics].some(t => b.topics.has(t)) ? 1 : 0;
