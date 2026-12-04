@@ -7,6 +7,7 @@ import { ic } from './icons.mjs';
 import { initQuiz, openQuiz, quizIsOpen, refreshQuizVoices } from './quizui.mjs';
 import { startVoiceWatch } from './voices.mjs';
 import { createSync } from './sync.mjs';
+import { openRegular } from './regular.mjs';
 
 /* ---------------- storage ---------------- */
 const KEY = { events: 'spr.events', settings: 'spr.settings', fix: 'spr.fix', dev: 'spr.device' };
@@ -237,10 +238,11 @@ function renderAll(){
 /* ---------------- sheets ---------------- */
 function openSheet(html, keepPlaying = false){
   if(!keepPlaying && playing) pausePlaying();
+  $('sh').classList.remove('wide');
   $('sh').innerHTML = html; $('sh').scrollTop = 0; $('sh').classList.add('open'); $('ov').style.display = 'block';
   $('sh').querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheet);
 }
-function closeSheet(){ $('sh').classList.remove('open'); $('ov').style.display = 'none'; }
+function closeSheet(){ $('sh').classList.remove('open', 'wide'); $('ov').style.display = 'none'; }
 const closeBtn = `<button class="ib" data-close aria-label="Close">${ic('x')}</button>`;
 
 function verbTableHTML(inf, hereTense, herePerson){
@@ -287,7 +289,8 @@ function openPanel(idx){
     : `<button class="mb red" data-neg="all">${ic('x')}Didn't know it</button>`) + `</div>`;
   for(const k of cons){ const x = lib.constructions[k.item.slice(2)]; h += `<button class="mb red" data-neg="${k.item}">${ic('x')}Didn't know “${esc(x?.es || k.item)}”</button>`; }
   if(c.ratings[idx]) h += `<button class="mb muted" data-clear>${ic('eraser')}Clear rating</button>`;
-  if(t.verb) h += `<div style="margin-top:12px"></div>` + verbTableHTML(t.verb.inf, t.verb.tense, t.verb.p);
+  if(t.verb) h += `<div style="margin-top:12px"></div>` + verbTableHTML(t.verb.inf, t.verb.tense, t.verb.p)
+    + `<button class="rg-link" id="rg_open">Regular endings (-ar / -er / -ir) ›</button>`;
   if(t.adj) h += `<div class="sec">${esc(t.adj.lemma)} · agreement</div>` + adjTableHTML(t.adj);
   const w = lib.words[(t.items.find(i => i.startsWith('w:')) || '').slice(2)];
   if(w?.note) h += `<div class="sec">Note</div><p class="m">${esc(w.note)}</p>`;
@@ -296,6 +299,7 @@ function openPanel(idx){
   h += `<button class="mb muted" data-report>${ic('flag')}Report a problem with this phrase</button>`;
   openSheet(h);
   const sh = $('sh');
+  $('rg_open')?.addEventListener('click', () => openRegular(openSheet));
   sh.querySelectorAll('[data-neg]').forEach(b => b.onclick = () => {
     const n = b.dataset.neg; rate(idx, 'r', n === 'all' ? null : n); closeSheet(); toast('Marked — it will come back soon');
   });
@@ -325,12 +329,13 @@ function openReport(p){
 function openMenu(){
   openSheet(`<div class="head"><h3>Menu</h3>${closeBtn}</div>
     <button class="mb" id="m1">${ic('settings')}Reel settings</button>
+    <button class="mb" id="m_reg">${ic('cards')}Regular endings (-ar / -er / -ir)</button>
     <button class="mb" id="m2">${ic('flag')}Fix list (${fixList.length})</button>
     <button class="mb" id="m3">${ic('download')}Export my progress (backup file)</button>
     <div class="grp">Sync</div><div id="syncbox"></div>
     <p class="faint" style="margin-top:14px">Library: ${lib.counts.ok} phrases · built ${lib.version.slice(0, 10)}.</p>`);
   renderSyncBox(); const off = sync.on(() => { if($('syncbox')) renderSyncBox(); else off(); });
-  $('m1').onclick = openSettings; $('m2').onclick = openFixList;
+  $('m1').onclick = openSettings; $('m2').onclick = openFixList; $('m_reg').onclick = () => openRegular(openSheet);
   $('m3').onclick = () => {
     const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), device, settings, events, fixList }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `phrase-reel-backup-${today()}.json`; a.click();
@@ -477,6 +482,7 @@ function wireInput(){
     else if(e.key === 'ArrowRight'){ touch(); next(); }
     else if(e.key === 'ArrowLeft'){ touch(); prev(); }
     else if((e.key === 'g' || e.key === 'G') && !$('all').hidden){ if(!kbd){ kbd = true; } knewAll(); }
+    else if(e.key === 'r' || e.key === 'R') openRegular(openSheet);
     else if(/^Digit[1-9]$/.test(e.code)){
       const i = rateable[+e.code.slice(5) - 1];
       if(!kbd){ kbd = true; renderCard(); }
@@ -499,7 +505,7 @@ async function init(){
   availableTenses = Object.keys(counts).filter(t => counts[t] >= 5);
   refreshStates();
   document.querySelectorAll('[data-ic]').forEach(el => el.outerHTML = ic(el.dataset.ic));
-  await initQuiz({ lib, byId, getEvents: () => events, logEvent, load, save, ladder: () => settings.ladder, openSheet, closeSheet, toast,
+  await initQuiz({ openRegular: () => openRegular(openSheet), lib, byId, getEvents: () => events, logEvent, load, save, ladder: () => settings.ladder, openSheet, closeSheet, toast,
     startup: () => settings.startup, setStartup: (k, v) => { settings.startup[k] = v; save(KEY.settings, settings); }, startupHTML, wireStartup });
   wireInput();
   sync = createSync({ getEvents: () => events, load, save, toast,

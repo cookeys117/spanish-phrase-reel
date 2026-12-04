@@ -354,6 +354,7 @@ function onKey(e){
   if(e.key === 'ArrowLeft') return back();
   if(e.key === 'ArrowRight') return forward();
   if(e.key === 'k' || e.key === 'K') return toggleRetire();
+  if(e.key === 'r' || e.key === 'R') return A.openRegular();
   if(/^Digit[1-5]$/.test(e.code)) answer(+e.code.slice(5) - 1);
   else if(e.code === 'Digit0' || (e.code === 'Space' && q && q.chosen === null)){ e.preventDefault(); answer(-1); }
   else if((e.key === 'Enter' || e.code === 'Space') && q && q.chosen !== null){ e.preventDefault(); forward(); }
@@ -379,6 +380,7 @@ function openSettings(){
     ${range('ql_factor', 'Growth per right answer', qs.ladder.factor, 1.1, 2.5, 0.1, v => `×${(+v).toFixed(1)}`)}
     ${range('ql_max', 'Longest interval', qs.ladder.maxInterval, 7, 180, 1, v => `${v} d`)}
     ${range('ql_drop', 'Steps dropped on a miss', qs.ladder.redDrop, 1, 5, 1, v => v)}
+    <button class="mb muted" id="q_reg">${ic('cards')}Regular endings (-ar / -er / -ir)</button>
     <button class="mb muted" id="q_retired">${ic('check')}Retired words (${retiredSet().size})</button>
     <button class="mb muted" id="q_reset">${ic('refresh')}Reset today's score (${score.ok} / ${score.tot})</button>
     <p class="faint">The quiz keeps its own ladder, separate from the reel. Each word is tracked both ways (Spanish → English and English → Spanish); English → Spanish joins in “mixed” once you know a word the easy way round.</p>`);
@@ -395,6 +397,7 @@ function openSettings(){
   bind('ql_max', v => { qs.ladder.maxInterval = v; gaps(); }, v => `${v} d`);
   bind('ql_drop', v => qs.ladder.redDrop = v, v => v);
   $('q_retired').onclick = openRetired;
+  $('q_reg').onclick = () => A.openRegular();
   $('q_reset').onclick = () => { A.save('spr.qreset', Date.now()); rollScore(); A.closeSheet(); render(); A.toast('Score reset'); };
   const sh = $('sh'), close = () => render();
   sh.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
