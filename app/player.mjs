@@ -77,6 +77,7 @@ export class Player {
       if(clip.audio){
         this.current = clip.audio;
         clip.audio.currentTime = 0;
+        clip.audio.volume = this.vol ?? 1;
         const end = () => { clip.audio.removeEventListener('ended', end); res(); };
         clip.audio.addEventListener('ended', end);
         clip.audio.play().catch(() => { clip.audio.removeEventListener('ended', end); this.speak(clip).then(res); });
@@ -88,7 +89,7 @@ export class Player {
     return new Promise(res => {
       try {
         const u = new SpeechSynthesisUtterance(clip.text);
-        u.lang = clip.lang; u.onend = res; u.onerror = res;
+        u.lang = clip.lang; u.onend = res; u.onerror = res; u.volume = this.vol ?? 1;
         speechSynthesis.cancel(); speechSynthesis.speak(u);
         setTimeout(res, 15000);
       } catch(e){ res(); }
@@ -102,6 +103,8 @@ export class Player {
     this.play(this.card[which]);
   }
 
+  /** Volume 0–1 (used by Sleep mode's fade-out); applies to the clip playing now and the next ones. */
+  setVolume(v){ this.vol = Math.max(0, Math.min(1, v)); if(this.current) this.current.volume = this.vol; }
   pause(){
     this.run++;                                   // cancels the running sequence
     if(this.current){ this.current.pause(); }

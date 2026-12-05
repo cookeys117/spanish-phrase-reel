@@ -8,6 +8,7 @@ import { initQuiz, openQuiz, quizIsOpen, refreshQuizVoices } from './quizui.mjs'
 import { startVoiceWatch } from './voices.mjs';
 import { createSync } from './sync.mjs';
 import { openRegular } from './regular.mjs';
+import { startSleep } from './sleep.mjs';
 
 /* ---------------- storage ---------------- */
 const KEY = { events: 'spr.events', settings: 'spr.settings', fix: 'spr.fix', dev: 'spr.device' };
@@ -20,7 +21,7 @@ let sync = null;
 
 const DEFAULTS = {
   order: 'en', muted: false, hideGap: true, gapMult: 1.0, thinkTime: 1.0, pauseBetween: 1.5, mode: 'auto', chime: true, regColour: true,
-  stillThere: 15, newCap: 15, newPhrases: 10,
+  stillThere: 40, newCap: 15, newPhrases: 10, sleepMinutes: 30,
   startup: { screen: 'cards', mode: 'manual', quizMode: 'auto', muted: false },     // how the app opens (shared with the quiz)
   weights: { pres: 1, pret: 1, impf: 1, fut: 1, cond: 1, subj: 1 },
   ladder: { firstInterval: 1, factor: 2, maxInterval: 180, redDrop: 2 },
@@ -29,6 +30,7 @@ let settings = { ...DEFAULTS, ...load(KEY.settings, {}) };
 settings.weights = { ...DEFAULTS.weights, ...(settings.weights || {}) };
 settings.ladder = { ...DEFAULTS.ladder, ...(settings.ladder || {}) };
 settings.startup = { ...DEFAULTS.startup, ...(settings.startup || {}) };
+if(!settings.st40){ if(settings.stillThere === 15) settings.stillThere = 40; settings.st40 = true; }   // one-off: new default 40
 settings.mode = settings.startup.mode; settings.muted = settings.startup.muted;
 let events = load(KEY.events, []);
 // Every event needs a unique id for syncing. Older events (before sync) get a stable id from their content.
@@ -130,7 +132,7 @@ function reveal(){
 }
 function markShown(){
   const c = cur();
-  if(c && !c.shown){ c.shown = true; logEvent({ ph: c.phrase.id, c: c.inst, r: 'shown' }); refreshStates(); }
+  if(c && !c.shown){ c.shown = true; logEvent({ ph: c.phrase.id, c: c.inst, r: 'shown', ...(manual() ? {} : { a: 1 }) }); refreshStates(); }
 }
 function pausePlaying(){ playing = false; player.pause(); renderAll(); }
 function togglePlay(){
@@ -458,6 +460,11 @@ function wireInput(){
   $('prv').onclick = () => { touch(); prev(); };
   $('mA').onclick = () => { if(manual()){ settings.mode = 'auto'; save(KEY.settings, settings); goTo(pos); } };
   $('mM').onclick = () => { if(!manual()){ settings.mode = 'manual'; save(KEY.settings, settings); goTo(pos); } };
+  $('mS').onclick = () => {
+    touch(); playing = false; player.stop(); renderAll();
+    startSleep({ phrases: lib.phrases, events, states, settings, today: today(), audioSrc, Player, toast,
+      saveMinutes: m => { settings.sleepMinutes = m; save(KEY.settings, settings); }, onExit: () => renderAll() });
+  };
   $('ord').onclick = () => { settings.order = settings.order === 'en' ? 'es' : 'en'; save(KEY.settings, settings); goTo(pos); };
   $('mnu').onclick = openMenu;
   $('mute').onclick = () => {
@@ -473,6 +480,7 @@ function wireInput(){
   $('all').onclick = knewAll;
   $('qz').onclick = () => { if(playing) pausePlaying(); openQuiz(); };
   document.addEventListener('keydown', e => {
+    if(document.querySelector('.sleepov')) return;                 // Sleep mode handles its own keys
     if(e.key === 'Escape' && $('sh').classList.contains('open')) return closeSheet();
     if(e.target.matches('input, textarea, select') || quizIsOpen()) return;
     if(e.key === 'Escape') return closeSheet();

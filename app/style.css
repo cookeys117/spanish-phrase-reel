@@ -171,3 +171,19 @@ textarea{ width:100%; min-height:70px; font:inherit; font-size:14px; padding:8px
 
 @media (min-width: 760px){ #sh.wide.open{ position:fixed; left:50%; right:auto; transform:translateX(-50%); width:min(940px, 96vw);
   max-height:92vh; bottom:2vh; border-radius:16px; border:0.5px solid var(--line2); box-shadow:0 8px 40px rgba(0,0,0,.25); z-index:60; } }
+
+/* Sleep mode: nearly black screen, very dim text */
+.sleepov{ position:fixed; inset:0; z-index:100; background:#000; color:#3c3c3c; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px; text-align:center; cursor:default; user-select:none; -webkit-user-select:none; }
+.sl-phrase{ font-size:22px; color:#3a3a3a; max-width:560px; }
+.sl-sub{ font-size:15px; color:#262626; margin-top:8px; max-width:560px; }
+.sl-left{ position:absolute; bottom:calc(18px + env(safe-area-inset-bottom)); left:0; right:0; font-size:12px; color:#2e2e2e; }
+.sl-ctl{ position:absolute; bottom:calc(52px + env(safe-area-inset-bottom)); left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.sl-ctl[hidden]{ display:none; }
+.sl-chips{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+.sl-chips button, .sl-stop{ background:transparent; color:#6a6a6a; border:1px solid #333; border-radius:16px; padding:6px 12px; font-size:13px; }
+.sl-chips button.on{ color:#a8a8a8; border-color:#777; }
+.sl-stop{ color:#8a8a8a; }
+/* top bar: keep Auto / Manual / Sleep and the order button on one line on small phones */
+#app .seg button, #ord{ white-space:nowrap; }
+@media (max-width: 400px){ .top .seg button, .top #ord{ font-size:12px; padding:5px 7px; } .top .seg{ gap:3px; } }

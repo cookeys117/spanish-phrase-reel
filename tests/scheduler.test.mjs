@@ -76,6 +76,15 @@ eq(themes.size, 2, 'both weighted tenses get chosen over a month');
   eq(newCount >= 10, true, 'at least the daily number of new phrases came in: ' + newCount);
   if(process.env.SIMSTATS) console.log('sim: new', newCount, 'skip returns', skipCame, 'distinct', new Set(recent).size, 'of', recent.length);
 }
+// Auto mode: a card played through with nothing tapped is "heard" (done for today), not "skipped"
+{
+  const T = Date.parse('2026-12-04T15:00:00Z'), d = '2026-12-04';
+  const evs = [{ t: T, m: 'reel', ph: 'pA', c: 'c1', r: 'shown', a: 1 }, { t: T + 1, m: 'reel', ph: 'pM', c: 'c2', r: 'shown' }];
+  const info = phraseDay(evs, d);
+  eq(info.today.get('pA').skipped, false, 'auto, untapped: not skipped');
+  eq(info.today.get('pA').done, true, 'auto, untapped: heard = done for today');
+  eq(info.today.get('pM').skipped, true, 'manual, untapped: still skipped');
+}
 // a red word brings back a phrase that contains it
 {
   const P = (id, items) => ({ id, tenses: ['pres'], status: 'ok', tokens: items.map(i => ({ items: [i] })) });

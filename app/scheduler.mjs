@@ -118,9 +118,9 @@ export function pickTheme(day, weights, availableTenses){
 /**
  * What happened to each phrase, from the reel's own records.
  * Returns { firstDay: Map ph -> first day it was shown, today: Map ph -> { skipped, red, done } }
- *   skipped: its latest card today was shown but nothing on it was tapped ("not sure — show me again later")
+ *   skipped: its latest card today was shown in Manual mode with nothing tapped ("not sure — show me again later")
  *   red:     something on it was marked red today
- *   done:    a card of it today had taps (and it wasn't skipped since)
+ *   done:    a card of it today had taps, or was played through in Auto mode ("heard"), and it wasn't skipped since
  */
 export function phraseDay(events, today = dayKey()){
   const firstDay = new Map(), cards = new Map();
@@ -129,15 +129,16 @@ export function phraseDay(events, today = dayKey()){
     const day = dayKey(e.t);
     if(!firstDay.has(e.ph) || day < firstDay.get(e.ph)) firstDay.set(e.ph, day);
     if(day !== today || !e.c) continue;
-    const c = cards.get(e.c) || { ph: e.ph, t: e.t, tapped: false, red: false };
+    const c = cards.get(e.c) || { ph: e.ph, t: e.t, tapped: false, red: false, auto: false };
     if(e.r === 'g' || e.r === 'r') c.tapped = true;
+    if(e.r === 'shown' && e.a) c.auto = true;          // played through in Auto mode = "heard", not "skipped"
     if(e.r === 'r') c.red = true;
     cards.set(e.c, c);
   }
   const todayMap = new Map();
   for(const c of [...cards.values()].sort((a, b) => a.t - b.t)){
     const d = todayMap.get(c.ph) || { skipped: false, red: false, done: false };
-    d.skipped = !c.tapped; if(c.tapped) d.done = true; if(c.red) d.red = true;
+    d.skipped = !c.tapped && !c.auto; if(c.tapped || c.auto) d.done = true; if(c.red) d.red = true;
     todayMap.set(c.ph, d);
   }
   return { firstDay, today: todayMap };
