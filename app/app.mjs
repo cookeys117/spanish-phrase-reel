@@ -21,7 +21,7 @@ let sync = null;
 
 const DEFAULTS = {
   order: 'en', muted: false, hideGap: true, gapMult: 1.0, thinkTime: 1.0, pauseBetween: 1.5, mode: 'auto', chime: true, regColour: true,
-  stillThere: 40, newCap: 15, newPhrases: 10, sleepMinutes: 30,
+  stillThere: 40, newCap: 15, newPhrases: 10, sleepMinutes: 30, autoNewEvery: 50,
   startup: { screen: 'cards', mode: 'manual', quizMode: 'auto', muted: false },     // how the app opens (shared with the quiz)
   weights: { pres: 1, pret: 1, impf: 1, fut: 1, cond: 1, subj: 1 },
   ladder: { firstInterval: 1, factor: 2, maxInterval: 180, redDrop: 2 },
@@ -80,7 +80,7 @@ function newCard(){
   const requeueItem = dueRe >= 0 ? requeue.splice(dueRe, 1)[0].item : null;
   const { phrase, slot } = (manual() ? choosePhrase : choosePhraseAuto)({
     phrases: lib.phrases, states, today: today(), tenseWeights: settings.weights, recent,
-    info: phraseDay(events, today()), newPhraseCap: settings.newPhrases, requeueItem,
+    info: phraseDay(events, today()), newPhraseCap: settings.newPhrases, requeueItem, autoNewEvery: settings.autoNewEvery ?? 50,
   });
   cardCounter++;
   // Each card starts plain: it only ever shows what was rated on this card (ratings elsewhere today don't show).
@@ -393,6 +393,8 @@ function openSettings(){
     <div class="grp">How often each tense comes up (0 = never)</div>
     ${['pres', 'pret', 'impf', 'fut', 'cond', 'subj'].map(t => range('w_' + t, TENSE_FULL[t] + (availableTenses.includes(t) ? '' : ' <span class="faint">(no phrases yet)</span>'), settings.weights[t], 0, 3, 0.5)).join('')}
     ${range('s_new', 'New phrases per day', settings.newPhrases, 0, 40, 1)}
+    ${sel('s_autonew', 'New phrases in Auto', String(settings.autoNewEvery ?? 50), [['0', 'None'], ['10', '1 in 10 cards'], ['20', '1 in 20 cards'], ['50', '1 in 50 cards']])}
+    <p class="faint" style="margin:-4px 0 8px">Auto mostly repeats phrases you've met. A new phrase heard only in Auto still counts as new later (it doesn't use the day's allowance).</p>
     <p class="faint" style="margin:-4px 0 8px">They come in through the day, about one card in four. If you run out of other cards, more new ones follow.</p>
     <div class="grp">Advanced · the ladder</div>
     ${range('l_first', 'First interval', L.firstInterval, 1, 3, 1, days)}
@@ -410,6 +412,7 @@ function openSettings(){
   bind('s_still', v => settings.stillThere = v, v => v);
   for(const t of ['pres', 'pret', 'impf', 'fut', 'cond', 'subj']) bind('w_' + t, v => settings.weights[t] = v, v => v);
   bind('s_new', v => settings.newPhrases = v, v => v);
+  bind('s_autonew', v => settings.autoNewEvery = +v);
   bind('l_first', v => L.firstInterval = v, days); bind('l_factor', v => L.factor = v, x); bind('l_max', v => L.maxInterval = v, days); bind('l_drop', v => L.redDrop = v, v => v);
 }
 

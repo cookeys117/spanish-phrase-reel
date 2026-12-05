@@ -127,7 +127,8 @@ export function phraseDay(events, today = dayKey()){
   for(const e of events){
     if(!e.ph || (e.m && e.m !== 'reel')) continue;
     const day = dayKey(e.t);
-    if(!firstDay.has(e.ph) || day < firstDay.get(e.ph)) firstDay.set(e.ph, day);
+    const heardOnly = e.r === 'shown' && e.a;                 // heard in Auto without a tap: still "new" for Manual
+    if(!heardOnly && (!firstDay.has(e.ph) || day < firstDay.get(e.ph))) firstDay.set(e.ph, day);
     if(day !== today || !e.c) continue;
     const c = cards.get(e.c) || { ph: e.ph, t: e.t, tapped: false, red: false, auto: false };
     if(e.r === 'g' || e.r === 'r') c.tapped = true;
@@ -200,7 +201,7 @@ export function choosePhrase(ctx){
 }
 
 /**
- * Auto mode (background listening): only phrases you've already met — no new phrases.
+ * Auto mode (background listening): mostly phrases you've already met, plus an optional trickle of new ones (ctx.autoNewEvery).
  * Favours phrases met recently (still getting their repetitions), with due or recently-red words;
  * repeats on the same day are fine (repetition helps listening), but never within SKIP_GAP cards,
  * and phrases already heard a lot today are gently held back so a session spreads its repeats.
@@ -218,6 +219,15 @@ export function choosePhraseAuto(ctx){
     if(carriers.length) return { phrase: carriers[Math.floor(rnd() * carriers.length)], slot: 'requeue' };
   }
   const lastIdx = id => { const k = recent.lastIndexOf(id); return k < 0 ? Infinity : recent.length - 1 - k; };
+  // A small trickle of new phrases (setting: 1 in 10 / 20 / 50 cards, or none). Heard-only, they stay "new" for Manual.
+  const every = ctx.autoNewEvery ?? 50;
+  if(every > 0 && rnd() < 1 / every){
+    const fresh = phrases.filter(p => p.status !== 'error' && weightOf(p) > 0 && !info.firstDay.has(p.id) && !info.today.has(p.id) && lastIdx(p.id) >= SKIP_GAP);
+    if(fresh.length){
+      const pick = fresh.reduce((b, p) => { const sc = rnd() * 1.5 + (weightOf(p) - 1) * 2.5 - 0.4 * phraseItems(p).filter(i => !states.get(i)).length; return sc > b[1] ? [p, sc] : b; }, [null, -Infinity])[0];
+      return { phrase: pick, slot: 'auto-new' };
+    }
+  }
   const spaced = met.filter(p => lastIdx(p.id) >= SKIP_GAP);
   const pool = spaced.length ? spaced : met;
   const heardToday = new Map(); for(const id of recent) heardToday.set(id, (heardToday.get(id) || 0) + 1);

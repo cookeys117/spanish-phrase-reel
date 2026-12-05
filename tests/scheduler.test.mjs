@@ -93,7 +93,7 @@ eq(themes.size, 2, 'both weighted tenses get chosen over a month');
   const metIds = new Set(lib.phrases.slice(0, 40).map(p => p.id));
   const recent = []; let bad = 0, tooSoon = 0;
   for(let n = 0; n < 120; n++){
-    const { phrase } = choosePhraseAuto({ phrases: lib.phrases, states: computeStates(events, {}), today, recent, info: phraseDay(events, today), random: Math.random });
+    const { phrase } = choosePhraseAuto({ phrases: lib.phrases, states: computeStates(events, {}), today, recent, info: phraseDay(events, today), random: Math.random, autoNewEvery: 0 });
     if(!metIds.has(phrase.id)) bad++;
     const k = recent.lastIndexOf(phrase.id); if(k >= 0 && recent.length - k < 15) tooSoon++;
     recent.push(phrase.id); events.push({ t: T0 + n * 60e3, m: 'reel', ph: phrase.id, c: 'a' + n, r: 'shown', a: 1 });
@@ -101,6 +101,16 @@ eq(themes.size, 2, 'both weighted tenses get chosen over a month');
   eq(bad, 0, 'auto never brings in a new phrase');
   eq(tooSoon, 0, 'auto repeats are at least 15 cards apart');
   eq(new Set(recent).size, 40, 'auto works through the whole met set');
+  // trickle: 1 in 10 → some new phrases; heard-only they stay "new" (not in firstDay)
+  let fresh = 0; const r2 = [];
+  for(let n = 0; n < 200; n++){
+    const info = phraseDay(events, today);
+    const { phrase } = choosePhraseAuto({ phrases: lib.phrases, states: computeStates(events, {}), today, recent: r2, info, random: Math.random, autoNewEvery: 10 });
+    if(!metIds.has(phrase.id)) fresh++;
+    r2.push(phrase.id); events.push({ t: T0 + (200 + n) * 60e3, m: 'reel', ph: phrase.id, c: 'b' + n, r: 'shown', a: 1 });
+  }
+  eq(fresh > 5 && fresh < 45, true, '1 in 10: a trickle of new phrases (' + fresh + ' of 200)');
+  eq([...phraseDay(events, today).firstDay.keys()].every(id => metIds.has(id)), true, 'heard-only new phrases still count as new');
 }
 // a red word brings back a phrase that contains it
 {
