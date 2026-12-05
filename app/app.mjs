@@ -1,5 +1,5 @@
 // Phrase Reel — reel screen. Progress is kept in this browser and synced to Supabase when signed in (app/sync.mjs).
-import { computeStates, choosePhrase, dayKey, phraseItems, phraseDay } from './scheduler.mjs';
+import { computeStates, choosePhrase, choosePhraseAuto, dayKey, phraseItems, phraseDay } from './scheduler.mjs';
 import { Player, chime } from './player.mjs';
 import { segment as conjSegment, conjugate, TENSE_LABEL } from '../engine/conjugate.mjs';
 import { adjForm } from '../engine/adjectives.mjs';
@@ -78,7 +78,7 @@ function newCard(){
   const recent = history.map(c => c.phrase.id);
   const dueRe = requeue.findIndex(r => r.at <= cardCounter);
   const requeueItem = dueRe >= 0 ? requeue.splice(dueRe, 1)[0].item : null;
-  const { phrase, slot } = choosePhrase({
+  const { phrase, slot } = (manual() ? choosePhrase : choosePhraseAuto)({
     phrases: lib.phrases, states, today: today(), tenseWeights: settings.weights, recent,
     info: phraseDay(events, today()), newPhraseCap: settings.newPhrases, requeueItem,
   });

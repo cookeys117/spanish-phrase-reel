@@ -199,6 +199,40 @@ export function choosePhrase(ctx){
   return { phrase: best(base, p => Math.min(lastIdx(p.id), 1000) + rnd()), slot: 'again' };
 }
 
+/**
+ * Auto mode (background listening): only phrases you've already met — no new phrases.
+ * Favours phrases met recently (still getting their repetitions), with due or recently-red words;
+ * repeats on the same day are fine (repetition helps listening), but never within SKIP_GAP cards,
+ * and phrases already heard a lot today are gently held back so a session spreads its repeats.
+ * Falls back to the normal choice only if nothing has been met yet.
+ */
+export function choosePhraseAuto(ctx){
+  const { phrases, states, today, recent, requeueItem, events = [] } = ctx;
+  const rnd = ctx.random || Math.random;
+  const info = ctx.info || phraseDay(events, today);
+  const weightOf = p => p.tenses.length && ctx.tenseWeights ? Math.max(...p.tenses.map(t => ctx.tenseWeights[t] ?? 1)) : 1;
+  const met = phrases.filter(p => p.status !== 'error' && weightOf(p) > 0 && info.firstDay.has(p.id));
+  if(!met.length) return choosePhrase(ctx);
+  if(requeueItem){
+    const carriers = met.filter(p => phraseItems(p).includes(requeueItem) && p.id !== recent[recent.length - 1]);
+    if(carriers.length) return { phrase: carriers[Math.floor(rnd() * carriers.length)], slot: 'requeue' };
+  }
+  const lastIdx = id => { const k = recent.lastIndexOf(id); return k < 0 ? Infinity : recent.length - 1 - k; };
+  const spaced = met.filter(p => lastIdx(p.id) >= SKIP_GAP);
+  const pool = spaced.length ? spaced : met;
+  const heardToday = new Map(); for(const id of recent) heardToday.set(id, (heardToday.get(id) || 0) + 1);
+  const twoWeeksAgo = addDays(today, -14);
+  const score = p => {
+    let sc = rnd() * 2 + (weightOf(p) - 1) * 2.5;
+    if(info.firstDay.get(p.id) >= twoWeeksAgo) sc += 2;                 // recently met: needs its repetitions
+    if(info.today.get(p.id)?.red) sc += 2;
+    for(const i of phraseItems(p)){ const s = states.get(i); if(s?.rated && s.due && s.due <= today) sc += 1.5; else if(s && !s.rated) sc += 0.5; }
+    sc -= 1.5 * (heardToday.get(p.id) || 0);                              // spread the repeats
+    return sc;
+  };
+  return { phrase: pool.reduce((b, p) => { const sc = score(p); return sc > b[1] ? [p, sc] : b; }, [null, -Infinity])[0], slot: 'auto' };
+}
+
 /** Items first seen today (for the daily new-item cap). */
 export function newItemsToday(states, today){
   let n = 0;

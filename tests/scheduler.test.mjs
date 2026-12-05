@@ -1,5 +1,5 @@
 // Run: node tests/scheduler.test.mjs
-import { computeStates, intervalFor, addDays, dayKey, pickTheme, choosePhrase, todaysVerdict, phraseDay } from '../app/scheduler.mjs';
+import { computeStates, intervalFor, addDays, dayKey, pickTheme, choosePhrase, todaysVerdict, phraseDay, choosePhraseAuto } from '../app/scheduler.mjs';
 import { readFileSync } from 'node:fs';
 
 let fail = 0;
@@ -84,6 +84,23 @@ eq(themes.size, 2, 'both weighted tenses get chosen over a month');
   eq(info.today.get('pA').skipped, false, 'auto, untapped: not skipped');
   eq(info.today.get('pA').done, true, 'auto, untapped: heard = done for today');
   eq(info.today.get('pM').skipped, true, 'manual, untapped: still skipped');
+}
+// Auto mode: only phrases already met, repeats spaced at least 15 cards apart
+{
+  const lib = JSON.parse(readFileSync(new URL('../build/library.json', import.meta.url)));
+  const today = '2026-12-04', T0 = Date.parse(today + 'T12:00:00Z');
+  const events = lib.phrases.slice(0, 40).map((p, k) => ({ t: T0 - 3 * 86400e3 + k, m: 'reel', ph: p.id, c: 'm' + k, r: 'shown' }));
+  const metIds = new Set(lib.phrases.slice(0, 40).map(p => p.id));
+  const recent = []; let bad = 0, tooSoon = 0;
+  for(let n = 0; n < 120; n++){
+    const { phrase } = choosePhraseAuto({ phrases: lib.phrases, states: computeStates(events, {}), today, recent, info: phraseDay(events, today), random: Math.random });
+    if(!metIds.has(phrase.id)) bad++;
+    const k = recent.lastIndexOf(phrase.id); if(k >= 0 && recent.length - k < 15) tooSoon++;
+    recent.push(phrase.id); events.push({ t: T0 + n * 60e3, m: 'reel', ph: phrase.id, c: 'a' + n, r: 'shown', a: 1 });
+  }
+  eq(bad, 0, 'auto never brings in a new phrase');
+  eq(tooSoon, 0, 'auto repeats are at least 15 cards apart');
+  eq(new Set(recent).size, 40, 'auto works through the whole met set');
 }
 // a red word brings back a phrase that contains it
 {
